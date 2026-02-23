@@ -1,48 +1,91 @@
-# webdx
+# 💻 DX Session CFP Terminal (webdx)
 
-A modern web application built with React 19, Vite 8, and TypeScript.
+[![React](https://img.shields.io/badge/React-19.2.0-blue.svg?style=flat&logo=react)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-8.0.0--beta-646CFF.svg?style=flat&logo=vite)](https://vitejs.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6.svg?style=flat&logo=typescript)](https://www.typescriptlang.org/)
+[![Deployed on Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000.svg?style=flat&logo=vercel)](https://vercel.com/)
+
+A modern, interactive terminal-based web application built to handle Call for Papers (CFP) submissions with an exceptional Developer Experience (DX).
+
+## ✨ Features
+
+- **Interactive Terminal UI:** A fully custom, canvas-based terminal interface for submitting CFPs.
+- **Modern React 19:** Leveraging the latest React features for optimal performance and state management.
+- **Blazing Fast Builds:** Powered by Vite 8 (beta) for instant HMR and optimized production builds.
+- **Type-Safe:** Strict TypeScript 5.9 configuration to catch errors at compile time.
+- **PWA Ready:** Configured with Web Manifest and proper SEO meta tags.
 
 ## 🚀 Tech Stack
 
 - **Framework:** [React 19](https://react.dev/)
 - **Bundler:** [Vite 8 (beta)](https://vitejs.dev/)
 - **Language:** [TypeScript 5.9](https://www.typescriptlang.org/)
+- **Linting:** [ESLint 9](https://eslint.org/) with strict type-aware rules
 - **Deployment:** [Vercel](https://vercel.com/)
 
 ## 📦 Getting Started
 
-This project uses `pnpm` as the package manager.
+This project uses `pnpm` as the package manager to ensure fast, deterministic installs.
 
 ### Prerequisites
 
-- Node.js
-- pnpm (`npm install -g pnpm`)
+- [Node.js](https://nodejs.org/) (v20+ recommended)
+- [pnpm](https://pnpm.io/) (`npm install -g pnpm`)
 
 ### Installation
 
+Clone the repository and install dependencies:
+
 ```bash
+git clone https://github.com/felipe-parra/webdx.git
+cd webdx
 pnpm install
 ```
 
-### Development
+## 🛠️ Available Scripts
 
-```bash
-# Start the development server
-pnpm dev
+In the project directory, you can run:
 
-# Build for production
-pnpm build
+| Command        | Description                                                         |
+| :------------- | :------------------------------------------------------------------ |
+| `pnpm dev`     | Starts the Vite development server with HMR.                        |
+| `pnpm build`   | Compiles TypeScript and builds the app for production.              |
+| `pnpm preview` | Boots up a local static web server to preview the production build. |
+| `pnpm lint`    | Runs ESLint to catch and fix code quality issues.                   |
 
-# Preview the production build locally
-pnpm preview
+## 📂 Project Structure
 
-# Run ESLint
-pnpm lint
+```text
+webdx/
+├── .github/
+│   └── copilot-instructions.md # AI Agent guidelines
+├── public/                     # Static assets (favicons, manifest)
+├── src/
+│   ├── assets/                 # Component-level assets
+│   ├── components/
+│   │   └── cfp-terminal.tsx    # Core terminal UI component
+│   ├── App.tsx                 # Root component
+│   ├── main.tsx                # Application entry point
+│   └── index.css               # Global styles
+├── eslint.config.js            # ESLint 9 Flat Config
+├── vite.config.ts              # Vite bundler configuration
+└── package.json                # Dependencies and scripts
 ```
 
-## 🤖 AI Agents
+## 🤖 AI Agents & Collaboration
 
-This project is developed in collaboration with AI agents. See [AGENTS.md](AGENTS.md) for more information about the team and `.github/copilot-instructions.md` for specific agent instructions.
+This project is developed with an **AI-First** approach, emphasizing collaboration between human developers and AI agents to maximize DX and productivity.
+
+- See [AGENTS.md](AGENTS.md) for details about the team structure.
+- See `.github/copilot-instructions.md` for the specific context and rules provided to GitHub Copilot.
+
+## ☁️ Deployment
+
+This project is optimized for zero-config deployment on **Vercel**.
+
+1. Push your code to a GitHub repository.
+2. Import the project in the Vercel Dashboard.
+3. Vercel will automatically detect Vite and configure the build settings (`pnpm build` and `dist/` output directory).
 
 ## 👨‍💻 Author
 
