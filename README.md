@@ -6,7 +6,11 @@
 [![Deployed on Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000.svg?style=flat&logo=vercel)](https://vercel.com/)
 
 A modern, interactive terminal-based web application built to handle Call for Papers (CFP) submissions with an exceptional Developer Experience (DX).
-
+<br/>
+<br/>
+<img style="margin:1rem;" width="500" height="auto" alt="image" src="https://github.com/user-attachments/assets/8a92a892-42a2-4671-bd9f-54b97192cbb9" />
+<br/>
+<br/>
 ## ✨ Features
 
 - **Interactive Terminal UI:** A fully custom, canvas-based terminal interface for submitting CFPs.
