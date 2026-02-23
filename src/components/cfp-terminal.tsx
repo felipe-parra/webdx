@@ -38,6 +38,7 @@ interface Track {
   label: string;
   icon: string;
   description: string;
+  badge?: string;
   idea_matrix: string[];
 }
 
@@ -211,51 +212,69 @@ const CFP_CONFIG: CFPConfig = {
 
   tracks: [
     {
-      id: "js-ts",
-      label: "JavaScript / TypeScript Ecosystem",
+      id: "frontend",
+      label: "Frontend Health & Architecture",
       icon: "⚡",
-      description: "React, Node, Bun, Deno, frameworks & beyond",
+      description: "React, Core Web Vitals, component architecture",
+      badge: "[CODE PARAMEDIC]",
       idea_matrix: [
-        "Building an MCP (Model Context Protocol) Server in Node.js",
+        "Preventative Medicine: Diagnosing tech debt in real-time with react-doctor",
+        "Frontend Endurance: Architecting components that survive the test of time",
+        "Checking Vitals: Extreme optimization of Core Web Vitals",
         "React Server Components: Are We Just Re-inventing PHP?",
-        "Stop Rewriting Hooks: A Sane Approach to State Management in 2026",
-        "Full Stack MERN in the Age of AI: What Still Matters?",
       ],
     },
     {
-      id: "python",
-      label: "Python / Backend Wizardry",
+      id: "backend",
+      label: "Serverless & Backend Optimization",
       icon: "🐍",
-      description: "Django, FastAPI, data pipelines, ML ops",
+      description: "AWS Lambda, Python, APIs, performance tuning",
+      badge: "[MASTER OF REGEX]",
       idea_matrix: [
-        "Wiring up LLM Agents with FastAPI: A Practical Guide",
-        "Asyncio without the Tears: Concurrency for Mortals",
+        "Living on the Edge: Reducing latency to zero with AWS Lambda@Edge",
+        "Cold Starts & Hot Takes: Tuning Python Lambdas for peak performance",
+        "Black Magic with Regex: Parsing the unparseable in milliseconds",
         "From Notebook to Production: Shipping Python Scripts as Microservices",
-        "Automating the Boring Stuff: Scripts That Save Me 10hrs/week",
       ],
     },
     {
-      id: "devops",
-      label: "DevOps / Infrastructure",
+      id: "ai",
+      label: "AI News, Agents & LLMs",
+      icon: "🤖",
+      description: "LLMs, MCP Servers, Prompt Engineering, AI workflows",
+      badge: "[AI WHISPERER]",
+      idea_matrix: [
+        "Prompt Engineering: Squeezing Claude in VSCode without leaking company secrets",
+        "Building a Local MCP Server: Connecting AI to our internal APIs",
+        "From Autocomplete to Agents: AI workflows for refactoring Legacy Code",
+        "The State of AI: How LLMs and Agents are actually changing the way we write code",
+        "What the heck are MCP Servers and why should you care right now?",
+      ],
+    },
+    {
+      id: "tooling",
+      label: "Tools & Workflow Automation",
       icon: "🔧",
-      description: "CI/CD, containers, IaC, observability",
+      description: "CI/CD, CLI tools, dotfiles, local dev environments",
+      badge: "[AUTOMATION NINJA]",
       idea_matrix: [
+        "Stop Doing It Manually: Automating your dev workflow to save 10 hours a week",
+        "Beyond the Basics: Advanced tooling setups for Modern Web Development",
+        "The Ultimate Dev Environment: Dotfiles, CLI tools, and terminal magic",
         "Zero-Downtime Deploys: The Lies We Tell Ourselves",
-        "Terraform vs Pulumi: IaC Cage Match 2026",
-        "Observability-Driven Development: Traces Before Tests",
-        "Docker Compose is Still King for Local Dev (Fight Me)",
       ],
     },
     {
-      id: "architecture",
-      label: "Architecture & System Design",
+      id: "career",
+      label: "Career Impact & Architecture",
       icon: "🏗️",
-      description: "Patterns, trade-offs, scaling stories",
+      description: "System design, scaling stories, dev economy, career growth",
+      badge: "[CAREER STRATEGIST]",
       idea_matrix: [
+        "Building a Brand as a Developer: Practical lessons from the creator economy",
+        "The Solopreneur Mindset inside a Corporate Job: Owning your impact and scaling your worth",
+        "Future-Proofing Your Career: Staying strictly relevant in the age of automated coding",
         "The 'It Works on My Machine' Post-Mortem: Tales from the Trenches",
-        "Why Senior Devs Google the Basics: Normalizing the Struggle",
-        "Documentation is a Love Letter to Your Future Self",
-        "Monolith-First: Why We Un-Microserviced Everything",
       ],
     },
   ],
@@ -949,7 +968,11 @@ const CFPTerminalApp: React.FC = () => {
   const showTrackStep = useCallback(
     (delay: number = 0): void => {
       pushOutput(terminal.prompts.category, "accent", delay);
-      setOptions(tracks.map((t) => `${t.icon} ${t.label}`));
+      setOptions(
+        tracks.map(
+          (t) => `${t.icon} ${t.label}${t.badge ? ` ${t.badge}` : ""}`,
+        ),
+      );
       setStep(AppStep.TRACK);
     },
     [pushOutput, terminal.prompts.category, tracks],
@@ -1495,6 +1518,21 @@ const CFPTerminalApp: React.FC = () => {
       ctx.fillStyle = "#FFB000";
       ctx.fillText(formatLabel, 50 + trackWidth + 12, byY + 4);
 
+      if (tr.badge) {
+        const badgeLabel = tr.badge;
+        const badgeWidth = ctx.measureText(badgeLabel).width + 20;
+        const badgeX = 40 + trackWidth + 12 + formatWidth + 12;
+
+        ctx.fillStyle = "#00FFFF18";
+        ctx.strokeStyle = "#00FFFF44";
+        roundRect(ctx, badgeX, byY - 14, badgeWidth, 26, 4);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#00FFFF";
+        ctx.fillText(badgeLabel, badgeX + 10, byY + 4);
+      }
+
       // Bottom line
       ctx.fillStyle = `${accent}33`;
       ctx.fillRect(0, H - 2, W, 2);
@@ -1571,14 +1609,18 @@ const CFPTerminalApp: React.FC = () => {
           if (idx >= 0 && idx < tracks.length) {
             setPayload((p) => ({ ...p, track: tracks[idx].id }));
             pushOutput(
-              `Track: ${tracks[idx].icon} ${tracks[idx].label}`,
+              `Track: ${tracks[idx].icon} ${tracks[idx].label}${tracks[idx].badge ? ` ${tracks[idx].badge}` : ""}`,
               "success",
               100,
             );
             showFormatStep(300);
           } else {
             pushOutput(`Invalid. Type 1-${tracks.length} or "back".`, "error");
-            setOptions(tracks.map((t) => `${t.icon} ${t.label}`));
+            setOptions(
+              tracks.map(
+                (t) => `${t.icon} ${t.label}${t.badge ? ` ${t.badge}` : ""}`,
+              ),
+            );
           }
           break;
         }
