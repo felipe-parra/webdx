@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>DX_SLIDE_KIT — referencia viva</title>
+<title>DX_SLIDE_KIT — living reference</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="tokens.css" />
 <style>
 /* ===========================================================================
-   DX_SLIDE_KIT — los 10 tipos de slide de DESIGN.md §7
-   Todo valor viene de tokens.css. Si algo aquí usa un literal, es un bug.
+   DX_SLIDE_KIT — the 10 slide types from DESIGN.md §7
+   Every value comes from tokens.css. A literal in here is a bug.
    =========================================================================== */
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -26,7 +26,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* --- toolbar de referencia (no es parte de la marca) --------------------- */
+/* --- reference toolbar (not part of the brand) --------------------------- */
 .kit-bar {
   position: sticky; top: 0; z-index: 50;
   display: flex; align-items: center; gap: var(--dx-space-4);
@@ -53,7 +53,7 @@ body {
 .kit-bar button[aria-pressed="true"] { color: var(--dx-accent); border-color: var(--dx-accent-66); }
 .kit-bar .kit-spacer { margin-left: auto; }
 
-/* --- deck / escalado ----------------------------------------------------- */
+/* --- deck / scaling ------------------------------------------------------ */
 .deck { --fit: 1; padding: var(--dx-space-6) 0 var(--dx-space-9); }
 
 .frame {
@@ -70,7 +70,7 @@ body {
   color: var(--dx-text-ghost);
 }
 
-/* --- el slide ------------------------------------------------------------ */
+/* --- the slide ----------------------------------------------------------- */
 .slide {
   width: var(--dx-slide-w);
   height: var(--dx-slide-h);
@@ -86,7 +86,7 @@ body {
   padding: var(--dx-slide-margin);
 }
 
-/* efectos CRT: en el contenedor del slide, nunca en los elementos (§7.5) */
+/* CRT effects: on the slide container, never on the elements (§7.5) */
 .crt-on .slide::before {
   content: ""; position: absolute; inset: 0; z-index: 2;
   pointer-events: none;
@@ -107,7 +107,7 @@ body {
 }
 .crt-off .sweep { display: none; }
 
-/* --- primitivas ---------------------------------------------------------- */
+/* --- primitives ---------------------------------------------------------- */
 .kicker {
   font-size: var(--dx-s-kicker);
   letter-spacing: var(--dx-ls-kicker-lg);
@@ -124,7 +124,7 @@ body {
   letter-spacing: var(--dx-ls-hero);
   color: var(--dx-text);
   margin: 0;
-  font-weight: 700;   /* §3.3 — hero es display */
+  font-weight: 700;   /* §3.3 — hero is display */
 }
 .title {
   font-size: var(--dx-s-title);
@@ -143,7 +143,7 @@ body {
 }
 .term { font-size: var(--dx-s-term); line-height: var(--dx-lh-term); }
 
-/* --- status bar del deck (§7.3) ------------------------------------------ */
+/* --- deck status bar (§7.3) ---------------------------------------------- */
 .deck-status {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 5;
   height: 56px;
@@ -332,9 +332,9 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .boot-log div { animation: none; }
-  /* con duración 0 el sweep se detiene en su estado inicial y queda como una
-     línea estática en el borde: se oculta. Scanlines y vignette se quedan —
-     no se mueven y son los que cargan el peso visual del CRT (§5.9). */
+  /* at duration 0 the sweep freezes in its initial state and shows up as a
+     static line on the edge, so it is hidden instead. Scanlines and vignette
+     stay — they do not move, and they carry the CRT's visual weight (§5.9). */
   .sweep { display: none; }
 }
 </style>
@@ -343,7 +343,7 @@ body {
 
 <div class="kit-bar">
   <strong>DX_SLIDE_KIT</strong>
-  <span>v1.0.0 · 10 tipos · 1920×1080</span>
+  <span>v1.0.0 · 10 types · 1920×1080</span>
   <span class="kit-spacer"></span>
   <button id="t-crt" aria-pressed="true">CRT</button>
   <button id="t-motion" aria-pressed="true">Motion</button>
@@ -367,31 +367,31 @@ body {
   </div>
 
   <!-- ============ 2 · HERO ============ -->
-  <div class="frame"><span class="caption">02 · portada / hero</span>
+  <div class="frame"><span class="caption">02 · cover / hero</span>
     <section class="slide slide--hero">
       <div class="sweep"></div>
       <p class="kicker">DX_SESSION_OS · v1.0.4</p>
-      <h1 class="hero">Developer<br />Experience<br />como producto</h1>
-      <p class="lead">Por qué la herramienta que usas todos los días merece el mismo diseño que la que le vendes a tus usuarios.</p>
+      <h1 class="hero">Developer<br />Experience<br />as a product</h1>
+      <p class="lead">Why the tool you use every day deserves the same design as the one you sell to your users.</p>
     </section>
   </div>
 
   <!-- ============ 3 · DIVIDER ============ -->
-  <div class="frame"><span class="caption">03 · divisor de sección</span>
+  <div class="frame"><span class="caption">03 · section divider</span>
     <section class="slide slide--divider">
       <div class="sweep"></div>
       <div class="divider-row">
         <span class="numeral">02</span>
         <div>
-          <p class="kicker kicker--alt">Sección</p>
-          <h2 class="title" style="margin:0">El costo real<br />de la fricción</h2>
+          <p class="kicker kicker--alt">Section</p>
+          <h2 class="title" style="margin:0">The real cost<br />of friction</h2>
         </div>
       </div>
     </section>
   </div>
 
   <!-- ============ 4 · TERMINAL ============ -->
-  <div class="frame"><span class="caption">04 · demo de terminal</span>
+  <div class="frame"><span class="caption">04 · terminal demo</span>
     <section class="slide slide--terminal">
       <div class="sweep"></div>
       <div class="window">
@@ -426,13 +426,13 @@ body {
   <div class="frame"><span class="caption">05 · bullets (chips)</span>
     <section class="slide">
       <div class="sweep"></div>
-      <p class="kicker">Qué se rompe</p>
-      <h2 class="title">Cuatro fricciones que nadie mide</h2>
+      <p class="kicker">What breaks</p>
+      <h2 class="title">Four frictions nobody measures</h2>
       <div class="chips">
-        <div class="chip"><span class="idx">[1]</span><span>El onboarding tarda tres días y nadie lo cronometra</span></div>
-        <div class="chip"><span class="idx">[2]</span><span>El build local no se parece al de CI</span></div>
-        <div class="chip"><span class="idx">[3]</span><span>Los errores se leen como stack traces, no como instrucciones</span></div>
-        <div class="chip"><span class="idx">[4]</span><span>Nadie es dueño de la herramienta interna</span></div>
+        <div class="chip"><span class="idx">[1]</span><span>Onboarding takes three days and nobody times it</span></div>
+        <div class="chip"><span class="idx">[2]</span><span>The local build does not match CI</span></div>
+        <div class="chip"><span class="idx">[3]</span><span>Errors read like stack traces, not like instructions</span></div>
+        <div class="chip"><span class="idx">[4]</span><span>Nobody owns the internal tool</span></div>
       </div>
       <div class="deck-status">
         <span>DX_SESSION_OS · v1.0.4</span>
@@ -442,11 +442,11 @@ body {
   </div>
 
   <!-- ============ 6 · CODE ============ -->
-  <div class="frame"><span class="caption">06 · código</span>
+  <div class="frame"><span class="caption">06 · code</span>
     <section class="slide">
       <div class="sweep"></div>
-      <p class="kicker">Antes / después</p>
-      <h2 class="title">El error como instrucción</h2>
+      <p class="kicker">Before / after</p>
+      <h2 class="title">The error as an instruction</h2>
       <div class="code">
         <div class="ln"><span class="n">1</span><span><span class="c-accent">export function</span> resolveConfig(path) {</span></div>
         <div class="ln"><span class="n">2</span><span>&nbsp;&nbsp;<span class="c-accent">const</span> cfg = read(path);</span></div>
@@ -464,15 +464,15 @@ body {
   </div>
 
   <!-- ============ 7 · STATS ============ -->
-  <div class="frame"><span class="caption">07 · stat / métrica</span>
+  <div class="frame"><span class="caption">07 · stat / metric</span>
     <section class="slide">
       <div class="sweep"></div>
-      <p class="kicker">Medido en 6 equipos</p>
-      <h2 class="title">Lo que cuesta no medirlo</h2>
+      <p class="kicker">Measured across 6 teams</p>
+      <h2 class="title">What it costs not to measure it</h2>
       <div class="stats">
         <div class="stat"><div class="n">3d</div><div class="l">Onboarding</div></div>
-        <div class="stat"><div class="n">41%</div><div class="l">Builds rotos</div></div>
-        <div class="stat"><div class="n">0</div><div class="l">Dueños asignados</div></div>
+        <div class="stat"><div class="n">41%</div><div class="l">Broken builds</div></div>
+        <div class="stat"><div class="n">0</div><div class="l">Assigned owners</div></div>
       </div>
       <div class="deck-status">
         <span>DX_SESSION_OS · v1.0.4</span>
@@ -482,13 +482,13 @@ body {
   </div>
 
   <!-- ============ 8 · QUOTE ============ -->
-  <div class="frame"><span class="caption">08 · cita</span>
+  <div class="frame"><span class="caption">08 · quote</span>
     <section class="slide">
       <div class="sweep"></div>
-      <p class="kicker">Testimonio</p>
+      <p class="kicker">Testimonial</p>
       <blockquote class="quote">
-        <p>"Tratamos la herramienta interna como deuda técnica hasta que entendimos que era el producto que más horas de nuestro equipo consumía al día."</p>
-        <cite>— Staff Engineer, plataforma</cite>
+        <p>"We treated the internal tool as technical debt until we realized it was the product consuming more of our team's hours per day than anything else."</p>
+        <cite>— Staff Engineer, platform</cite>
       </blockquote>
       <div class="deck-status">
         <span>DX_SESSION_OS · v1.0.4</span>
@@ -498,27 +498,27 @@ body {
   </div>
 
   <!-- ============ 9 · COMPARISON ============ -->
-  <div class="frame"><span class="caption">09 · comparación</span>
+  <div class="frame"><span class="caption">09 · comparison</span>
     <section class="slide">
       <div class="sweep"></div>
-      <h2 class="title">Herramienta interna vs. producto</h2>
+      <h2 class="title">Internal tool vs. product</h2>
       <div class="compare">
         <div class="panel">
-          <p class="kicker">Como deuda</p>
+          <p class="kicker">As debt</p>
           <ul>
-            <li>Sin dueño</li>
-            <li>Sin métricas de uso</li>
-            <li>Docs en un canal de Slack</li>
-            <li>Errores crípticos</li>
+            <li>No owner</li>
+            <li>No usage metrics</li>
+            <li>Docs in a Slack channel</li>
+            <li>Cryptic errors</li>
           </ul>
         </div>
         <div class="panel">
-          <p class="kicker kicker--alt">Como producto</p>
+          <p class="kicker kicker--alt">As a product</p>
           <ul>
-            <li>Equipo asignado</li>
-            <li>Tiempo-a-primer-build medido</li>
-            <li>Onboarding versionado</li>
-            <li>Errores con siguiente paso</li>
+            <li>Assigned team</li>
+            <li>Time-to-first-build measured</li>
+            <li>Versioned onboarding</li>
+            <li>Errors with a next step</li>
           </ul>
         </div>
       </div>
@@ -530,7 +530,7 @@ body {
   </div>
 
   <!-- ============ 10 · CLOSING / QR ============ -->
-  <div class="frame"><span class="caption">10 · cierre / QR</span>
+  <div class="frame"><span class="caption">10 · closing / QR</span>
     <section class="slide slide--closing">
       <div class="sweep"></div>
       <div class="qr-card">
@@ -547,12 +547,12 @@ body {
 </div>
 
 <script>
-// Escalado del canvas: se escala el contenedor, nunca los tokens (§7.1).
+// Canvas scaling: scale the container, never the tokens (§7.1).
 const deck = document.getElementById('deck');
 const fit = () => deck.style.setProperty('--fit', Math.min(1, (window.innerWidth - 96) / 1920));
 fit(); addEventListener('resize', fit);
 
-// Toggles de referencia.
+// Reference toggles.
 const bind = (id, on, off) => {
   const b = document.getElementById(id);
   b.addEventListener('click', () => {
@@ -569,7 +569,7 @@ bind('t-motion',
   () => { document.documentElement.style.setProperty('--dx-dur-scan', '0s');
           document.querySelectorAll('.sweep,.cursor').forEach(n => n.style.animation = 'none'); });
 
-// QR de muestra: patrón determinista, sin dependencias. No es escaneable.
+// Sample QR: deterministic pattern, no dependencies. Not scannable.
 const grid = document.getElementById('qr');
 const N = 21, cells = [];
 let seed = 20260920;

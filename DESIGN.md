@@ -1,47 +1,49 @@
 # DESIGN.md — DX_SESSION_OS
 
-**Biblia de marca de `webdx`.** Describe el lenguaje visual completo para poder reproducirlo
-fuera de esta app — en slides, en otro repo, o por otro agente — sin tener que leer el código.
+**Brand bible for `webdx`.** It describes the complete visual language so it can be reproduced
+outside this app — in slides, in another repo, or by another agent — without having to read the
+source.
 
-Los valores no son propuestas: están extraídos de `src/components/cfp-terminal.tsx`,
-`src/components/qr-creator.tsx` e `src/index.css`. Los tokens ejecutables viven en
-[`design/tokens.css`](design/tokens.css) y [`design/tokens.json`](design/tokens.json);
-[`design/slide-template.html`](design/slide-template.html) los demuestra aplicados.
+These values are not proposals: they are extracted from `src/components/cfp-terminal.tsx`,
+`src/components/qr-creator.tsx` and `src/index.css`. The executable tokens live in
+[`design/tokens.css`](design/tokens.css) and [`design/tokens.json`](design/tokens.json);
+[`design/slide-template.html`](design/slide-template.html) demonstrates them applied.
 
-> Convención de idioma: prosa en español, jerga técnica en inglés. *Scanline*, *glow*, *kicker*,
-> *accent*, *elevation*. No se traducen.
+> Language: this document is written in en-US, like the rest of the repo. Note that the
+> product's own copy is deliberately bilingual — see §6.1. That is a product decision, not a
+> documentation one.
 
 ---
 
-## 1. Identidad
+## 1. Identity
 
-> **Un sistema operativo de terminal de los ochenta que resultó ser una app web moderna.**
+> **An eighties terminal operating system that turned out to be a modern web app.**
 
-No es "tema oscuro con verde". Es una ficción sostenida: cada superficie se presenta como un
-producto de software con nombre de sistema, versión semántica y barra de estado. El usuario no
-está en una página — está *conectado* a algo.
+This is not "dark theme with green". It is a sustained fiction: every surface presents itself as
+a software product with a system name, a semantic version and a status bar. The user is not on a
+page — they are *connected* to something.
 
-Las tres encarnaciones existentes muestran el patrón:
+The three existing incarnations show the pattern:
 
-| Superficie | Nombre de sistema | Versión | Detalle de ficción |
+| Surface | System name | Version | Fiction detail |
 | :-- | :-- | :-- | :-- |
-| Terminal de CFP | `DX_SESSION_OS` | `v1.0.4` | `ssh cfp@dx.internal` en el title bar |
-| Generador de QR | `QR_SHARE_OS` | `v1.0.0` | "Transmission locked", "payload" |
-| Ventana | `DX_SESSION_CFP` | — | Semáforo macOS + status bar |
+| CFP terminal | `DX_SESSION_OS` | `v1.0.4` | `ssh cfp@dx.internal` in the title bar |
+| QR generator | `QR_SHARE_OS` | `v1.0.0` | "Transmission locked", "payload" |
+| Window | `DX_SESSION_CFP` | — | macOS traffic lights + status bar |
 
-**Reglas de la ficción:**
+**Rules of the fiction:**
 
-- Todo sistema tiene **nombre en `SCREAMING_SNAKE`** y **semver visible**.
-- Toda pantalla tiene **status bar persistente** abajo: identidad a la izquierda, estado a la derecha.
-- Los estados se reportan como una build: `[OK]`, `Compiling...`, `BUILD SUCCESSFUL ✓`.
-- Nunca se rompe el personaje. Un error es `error`, no "¡Ups!".
+- Every system has a **`SCREAMING_SNAKE` name** and a **visible semver**.
+- Every screen has a **persistent status bar** at the bottom: identity on the left, state on the right.
+- States are reported like a build: `[OK]`, `Compiling...`, `BUILD SUCCESSFUL ✓`.
+- Never break character. An error is `error`, not "Oops!".
 
 ### Logo
 
-Cuadrado negro con radio ≈15% del lado. Dentro, `_DX` en verde fósforo, oblicuo, peso alto.
-El **underscore inicial es un cursor de prompt**, no un adorno tipográfico: es la firma que
-conecta el logo con la terminal. Sobre fondos claros, el cuadrado negro se mantiene — el logo
-nunca se invierte a verde-sobre-blanco.
+Black square with a radius of ≈15% of its side. Inside it, `_DX` in phosphor green, oblique,
+heavy weight. The **leading underscore is a prompt cursor**, not a typographic flourish: it is the
+signature that ties the logo to the terminal. On light backgrounds the black square stays — the
+logo is never inverted to green-on-white.
 
 ---
 
@@ -49,68 +51,68 @@ nunca se invierte a verde-sobre-blanco.
 
 ### 2.1 Elevation ramp
 
-Los cuatro negros **no son variantes del mismo token**. Son niveles de profundidad, y usarlos
-indistintamente aplana la interfaz:
+The four blacks **are not variants of the same token**. They are depth levels, and using them
+interchangeably flattens the interface:
 
-| Token | Valor | Rol |
+| Token | Value | Role |
 | :-- | :-- | :-- |
-| `--dx-void` | `#050505` | Página. El vacío sobre el que flota todo. |
-| `--dx-panel` | `#0a0a0a` | Ventana de terminal, cards. Primer nivel de elevación. |
-| `--dx-chrome` | `#111111` | Title bar y status bar. El marco del sistema. |
-| `--dx-surface-alt` | `#161616` | Superficie elevada *dentro* de un panel. |
+| `--dx-void` | `#050505` | The page. The emptiness everything floats on. |
+| `--dx-panel` | `#0a0a0a` | Terminal window, cards. First elevation level. |
+| `--dx-chrome` | `#111111` | Title bar and status bar. The system's frame. |
+| `--dx-surface-alt` | `#161616` | Raised surface *inside* a panel. |
 
-Dos negros extra existen solo como paradas de gradiente: `#030303` (`--dx-abyss`) y `#071108`
-(`--dx-void-green`, negro con tinte verde — el detalle que hace que el fondo se sienta irradiado
-por el fósforo en lugar de simplemente oscuro).
+Two extra blacks exist only as gradient stops: `#030303` (`--dx-abyss`) and `#071108`
+(`--dx-void-green`, black with a green tint — the detail that makes the background feel irradiated
+by the phosphor rather than merely dark).
 
 ### 2.2 Accent
 
-| Token | Valor | Uso |
+| Token | Value | Usage |
 | :-- | :-- | :-- |
-| `--dx-accent` | `#00FF41` | Verde fósforo. **El color de la marca.** |
-| `--dx-accent-alt` | `#FFB000` | Ámbar de terminal vintage. Segundo acento y `warn`. |
-| `--dx-on-accent` | `#041106` | Texto sobre fill accent. **Nunca `#000`** — es un negro con verde dentro. |
+| `--dx-accent` | `#00FF41` | Phosphor green. **The brand color.** |
+| `--dx-accent-alt` | `#FFB000` | Vintage terminal amber. Secondary accent and `warn`. |
+| `--dx-on-accent` | `#041106` | Text on an accent fill. **Never `#000`** — it is a black with green inside it. |
 
-### 2.3 La escalera de alpha — la regla más importante de la marca
+### 2.3 The alpha ladder — the most important rule in the brand
 
-Si solo se replica una cosa de este documento, que sea esta.
+If only one thing from this document gets replicated, make it this one.
 
-**El accent casi nunca se usa a opacidad plena.** Solo cuatro elementos lo merecen: texto de
-acento, el prompt `❯`, el cursor `█` y el fill del botón primario. **Todo lo demás — cada borde,
-cada fondo, cada glow — es accent entre 2% y 13%.**
+**The accent is almost never used at full opacity.** Only four elements earn it: accent text, the
+`❯` prompt, the `█` cursor and the primary button fill. **Everything else — every border, every
+background, every glow — is accent between 2% and 13%.**
 
-Eso es lo que produce la sensación de fósforo irradiando desde dentro del negro, en vez de verde
-pintado encima. Un borde verde a 100% mata la ilusión instantáneamente.
+That is what produces the sense of phosphor radiating from inside the black, rather than green
+painted on top of it. A green border at 100% kills the illusion instantly.
 
-| Sufijo | Alpha | Token | Uso canónico en el código |
+| Suffix | Alpha | Token | Canonical usage in the code |
 | :-- | --: | :-- | :-- |
-| `06` | 2.4% | `--dx-accent-06` | Glow interno (`inset`) |
-| `08` | 3.1% | `--dx-accent-08` | Fondo de status bar · scan sweep · capa externa del glow |
-| `0a` | 3.9% | `--dx-accent-0a` | Borde superior del input |
-| `0c` | 4.7% | `--dx-accent-0c` | Fondo de chip en reposo |
-| `11` | 6.7% | `--dx-accent-11` | Borde de status bar |
-| `15` | 8.2% | `--dx-accent-15` | Borde inferior del title bar · capa cercana del glow |
-| `18` | 9.4% | `--dx-accent-18` | Fill de badge (canvas) |
-| `1a` | 10.2% | `--dx-accent-1a` | Fondo de chip en hover |
-| `22` | 13.3% | `--dx-accent-22` | **Borde de la ventana de terminal** |
-| `33` | 20.0% | `--dx-accent-33` | Scrollbar · regla vertical de cita |
-| `44` | 26.7% | `--dx-accent-44` | Borde de badge · marco del card |
-| `55` | 33.3% | `--dx-accent-55` | Scrollbar en hover |
-| `66` | 40.0% | `--dx-accent-66` | Borde de chip en hover |
-| `99` | 60.0% | `--dx-accent-99` | Label secundario sobre negro |
+| `06` | 2.4% | `--dx-accent-06` | Inner glow (`inset`) |
+| `08` | 3.1% | `--dx-accent-08` | Status bar background · scan sweep · outer glow layer |
+| `0a` | 3.9% | `--dx-accent-0a` | Input top border |
+| `0c` | 4.7% | `--dx-accent-0c` | Chip background at rest |
+| `11` | 6.7% | `--dx-accent-11` | Status bar border |
+| `15` | 8.2% | `--dx-accent-15` | Title bar bottom border · near glow layer |
+| `18` | 9.4% | `--dx-accent-18` | Badge fill (canvas) |
+| `1a` | 10.2% | `--dx-accent-1a` | Chip background on hover |
+| `22` | 13.3% | `--dx-accent-22` | **Terminal window border** |
+| `33` | 20.0% | `--dx-accent-33` | Scrollbar · quote rule |
+| `44` | 26.7% | `--dx-accent-44` | Badge border · card frame |
+| `55` | 33.3% | `--dx-accent-55` | Scrollbar on hover |
+| `66` | 40.0% | `--dx-accent-66` | Chip border on hover |
+| `99` | 60.0% | `--dx-accent-99` | Secondary label on black |
 
-Nótese la densidad del rango bajo: **nueve de los catorce escalones viven por debajo del 14%.**
-La escalera no es lineal a propósito.
+Note how dense the low range is: **nine of the fourteen steps live below 14%.** The ladder is
+non-linear on purpose.
 
-### 2.4 Colores semánticos de línea
+### 2.4 Semantic line colors
 
-Del `styleMap` de `TermLine`. `error`, `success` e `info` vienen de la paleta **Dracula** — esa
-es la herencia real del proyecto, conviene nombrarla en vez de reinventar equivalentes:
+From `TermLine`'s `styleMap`. `error`, `success` and `info` come from the **Dracula** palette —
+that is the project's real lineage, and it is worth naming rather than reinventing equivalents:
 
-| Estilo | Token | Valor | Origen |
+| Style | Token | Value | Origin |
 | :-- | :-- | :-- | :-- |
-| `accent` | `--dx-accent` | `#00FF41` | Marca |
-| `warn` | `--dx-warn` | `#FFB000` | Marca |
+| `accent` | `--dx-accent` | `#00FF41` | Brand |
+| `warn` | `--dx-warn` | `#FFB000` | Brand |
 | `error` | `--dx-error` | `#ff5555` | Dracula red |
 | `success` | `--dx-success` | `#50fa7b` | Dracula green |
 | `info` | `--dx-info` | `#8be9fd` | Dracula cyan |
@@ -118,136 +120,137 @@ es la herencia real del proyecto, conviene nombrarla en vez de reinventar equiva
 | `muted` | `--dx-text-muted` | `#888` | — |
 | `dim` | `--dx-text-dim` | `#666` | — |
 
-Grises de chrome, por orden de desvanecimiento: `#555` (`--dx-text-faint`, labels del title bar),
-`#444` (`--dx-text-ghost`, status bar y placeholders), `#333` (`--dx-border-subtle`, bordes de
-control neutros).
+Chrome grays, in order of fade: `#555` (`--dx-text-faint`, title bar labels), `#444`
+(`--dx-text-ghost`, status bar and placeholders), `#333` (`--dx-border-subtle`, neutral control
+borders).
 
-Superficie de error en formularios: fondo `rgba(255,85,85,0.12)`, borde `rgba(255,85,85,0.28)`,
-texto `#ff9a9a`. Obsérvese que sigue la misma lógica de alpha bajo que el accent.
+Form error surface: background `rgba(255,85,85,0.12)`, border `rgba(255,85,85,0.28)`, text
+`#ff9a9a`. Note that it follows the same low-alpha logic as the accent.
 
-### 2.5 Chrome de sistema
+### 2.5 System chrome
 
-Semáforo macOS literal: `#ff5f57` / `#ffbd2e` / `#28c840`. Círculos de 10px, gap de 6px.
-Badge cyan de canvas: `#00FFFF` (fill al `18`, borde al `44`).
+Literal macOS traffic lights: `#ff5f57` / `#ffbd2e` / `#28c840`. 10px circles, 6px gap.
+Canvas cyan badge: `#00FFFF` (fill at `18`, border at `44`).
 
-### 2.6 Variante editorial
+### 2.6 Editorial variant
 
-`qr-creator` introduce una capa de texto verde muy desaturado para superficies de lectura larga,
-donde el `#ccc` de terminal resultaría frío:
+`qr-creator` introduces a heavily desaturated green text layer for long-form reading surfaces,
+where the terminal's `#ccc` would read as cold:
 
-`--dx-ed-text` `#e8ffe8` con su rampa de opacidad (78% / 72% / 64%), `--dx-ed-muted` `#7fa88a`,
+`--dx-ed-text` `#e8ffe8` with its opacity ramp (78% / 72% / 64%), `--dx-ed-muted` `#7fa88a`,
 
-> Ojo con el naming: los tokens se llaman `--dx-ed-text-80/-70/-60` pero valen
-> **78% / 72% / 64%**. El sufijo es una etiqueta de escalón, no el alpha exacto.
+> Watch the naming: the tokens are called `--dx-ed-text-80/-70/-60` but they are worth
+> **78% / 72% / 64%**. The suffix is a step label, not the exact alpha.
 
-panels en `rgba(10,14,10,0.92)` y fills de input en `rgba(255,255,255,0.03)`.
+panels at `rgba(10,14,10,0.92)` and input fills at `rgba(255,255,255,0.03)`.
 
-### 2.7 Sub-marca QR — la trampa
+### 2.7 The QR sub-brand — the trap
 
-Los azules `#114b91` / `#0a3f7f` / `#1c63b4` **no son tokens core.** Son el color de producto de
-la tarjeta de QR compartible, elegidos porque un QR verde sobre negro no escanea de forma fiable.
+The blues `#114b91` / `#0a3f7f` / `#1c63b4` **are not core tokens.** They are the product color of
+the shareable QR card, chosen because a green QR on black does not scan reliably.
 
-Viven aislados en `qr-subbrand`. Usarlos en cualquier otro contexto rompe la marca — es el error
-más fácil de cometer al replicar desde el código, porque aparecen prominentemente en `QR_CONFIG`
-junto a los tokens reales.
+They live isolated under `qr-subbrand`. Using them in any other context breaks the brand — it is
+the easiest mistake to make when replicating from the code, because they appear prominently in
+`QR_CONFIG` right next to the real tokens.
 
 ---
 
-## 3. Tipografía
+## 3. Typography
 
-**Un solo stack mono:** `'Fira Code', 'JetBrains Mono', 'Cascadia Code', monospace`.
+**A single mono stack:** `'Fira Code', 'JetBrains Mono', 'Cascadia Code', monospace`.
 
-### 3.1 Dos escalas que conviven
+### 3.1 Two coexisting scales
 
-Esto es una decisión, no un accidente. Las dos escalas hacen trabajos distintos y **nunca se
-mezclan dentro del mismo bloque**:
+This is a decision, not an accident. The two scales do different jobs and **never mix inside the
+same block**:
 
-**Escala terminal** — densa, funcional, leading amplio para que el output respire:
+**Terminal scale** — dense, functional, generous leading so the output can breathe:
 
-| Rol | Tamaño | Line-height | Letter-spacing |
+| Role | Size | Line-height | Letter-spacing |
 | :-- | --: | --: | --: |
 | Status bar | 10px | — | 0.5px |
 | Title bar / chrome | 12px | — | 1px |
-| Cuerpo de terminal | 13.5px | 1.7 | — |
+| Terminal body | 13.5px | 1.7 | — |
 
-**Escala editorial** — hero, leading apretado, tracking negativo:
+**Editorial scale** — hero, tight leading, negative tracking:
 
-| Rol | Tamaño | Line-height | Letter-spacing |
+| Role | Size | Line-height | Letter-spacing |
 | :-- | --: | --: | --: |
 | Hero | `clamp(34px, 5vw, 66px)` | 1.0 | **−0.05em** |
-| Título | `clamp(28px, 4vw, 44px)` | 1.05 | — |
-| Bajada | `clamp(15px, 2vw, 18px)` | 1.7 | — |
+| Title | `clamp(28px, 4vw, 44px)` | 1.05 | — |
+| Lead | `clamp(15px, 2vw, 18px)` | 1.7 | — |
 
-El **tracking negativo en el hero es esencial**: una mono a 66px con tracking normal se lee como
-un ticker de aeropuerto. A −0.05em se compacta y adquiere peso editorial.
+The **negative tracking on the hero is essential**: a mono at 66px with normal tracking reads like
+an airport departure board. At −0.05em it compacts and picks up editorial weight.
 
-### 3.2 El kicker
+### 3.2 The kicker
 
-12–13px, `UPPERCASE`, letter-spacing `0.12em` (estándar) o `0.18em` (versión ancha, para el
-identificador de sistema). Coloreado en `--dx-accent` o `--dx-accent-alt`.
+12–13px, `UPPERCASE`, letter-spacing `0.12em` (standard) or `0.18em` (wide version, for the system
+identifier). Colored in `--dx-accent` or `--dx-accent-alt`.
 
-Es **el conector entre ambas escalas**: aparece encima de casi todo título y es lo que permite
-que un hero de 66px conviva con un cuerpo de 13.5px sin que el salto se sienta roto.
+It is **the connective tissue between the two scales**: it sits above almost every title, and it
+is what lets a 66px hero coexist with a 13.5px body without the jump feeling broken.
 
-### 3.3 Pesos
+### 3.3 Weights
 
-El código carga `400`, `700` y un peso medio, y solo declara `700` de forma explícita — todo lo
-demás hereda `400`. Regla canónica:
+The code loads `400`, `700` and one medium weight, and only declares `700` explicitly — everything
+else inherits `400`. Canonical rule:
 
-| Peso | Uso |
+| Weight | Usage |
 | :-- | :-- |
-| `400` | Cuerpo, output de terminal, chrome. Es el default de todo. |
-| `600` | Títulos, kickers, labels de énfasis. |
-| `700` | Hero, numerales, logotipo `_DX`. Solo display. |
+| `400` | Body, terminal output, chrome. The default for everything. |
+| `600` | Titles, kickers, emphasis labels. |
+| `700` | Hero, numerals, the `_DX` logotype. Display only. |
 
-> Los dos componentes cargan pesos medios distintos — `500` en `cfp-terminal`, `600` en
-> `qr-creator`. **Canónico: `600`** (ver §8.7). Cargar los tres: `wght@400;600;700`.
+> The two components load different medium weights — `500` in `cfp-terminal`, `600` in
+> `qr-creator`. **Canonical: `600`** (see §8.7). Load all three: `wght@400;600;700`.
 
-### 3.4 La excepción no-mono
+### 3.4 The non-mono exception
 
-El label de la tarjeta de QR usa **Arial bold**. Deliberado: ese card se imprime, se proyecta y
-se escanea desde lejos, y Fira Code pierde legibilidad a distancia. Es la única licencia.
+The QR card's label uses **Arial bold**. Deliberate: that card gets printed, projected and scanned
+from a distance, and Fira Code loses legibility far away. It is the only license taken.
 
 ---
 
-## 4. Geometría y espaciado
+## 4. Geometry and spacing
 
-### 4.1 Dos lenguajes de radio
+### 4.1 Two radius languages
 
-**Regla: si tiene chrome de terminal → sharp. Si es superficie de contenido → soft.**
+**Rule: if it has terminal chrome → sharp. If it is a content surface → soft.**
 
-| Lenguaje | Valores | Aplicación |
+| Language | Values | Applies to |
 | :-- | :-- | :-- |
-| **Sharp** | 3px scrollbar · 4px chips y badges · 12px ventana | Todo lo que simula un sistema operativo |
-| **Soft** | 14px botones · 16px inputs · 18px cards · 28px panels | Superficies editoriales y de lectura |
+| **Sharp** | 3px scrollbar · 4px chips and badges · 12px window | Anything simulating an operating system |
+| **Soft** | 14px buttons · 16px inputs · 18px cards · 28px panels | Editorial and reading surfaces |
 
-Mezclarlos dentro de un mismo componente es el fallo más visible al replicar.
+Mixing them inside a single component is the most visible failure when replicating.
 
-### 4.2 Espaciado
+### 4.2 Spacing
 
-Escala observada: **8 · 10 · 12 · 14 · 16 · 18 · 20 · 24 · 32**. No es una escala modular pura
-(no hay ratio constante); es una escala de gaps pragmática. Al extender, preferir valores ya
-presentes antes que interpolar nuevos.
+Observed scale: **8 · 10 · 12 · 14 · 16 · 18 · 20 · 24 · 32**. It is not a pure modular scale
+(there is no constant ratio); it is a pragmatic gap scale. When extending it, prefer values
+already present over interpolating new ones.
 
 ### 4.3 Layout
 
-| Medida | Valor |
+| Measure | Value |
 | :-- | :-- |
-| Terminal, ancho | 900px máx / 320px mín |
-| Terminal, alto | `90vh`, máx 800px |
-| Shell editorial | 1180px máx |
+| Terminal, width | 900px max / 320px min |
+| Terminal, height | `90vh`, 800px max |
+| Editorial shell | 1180px max |
 | Breakpoints | 920px · 768px · 640px · 480px |
 
-La ventana de terminal es una **columna flex de cuatro filas**: title bar (`flex-shrink: 0`) /
-body (`flex: 1`, `overflow-y: auto`) / input (`flex-shrink: 0`) / status bar (`flex-shrink: 0`).
-Solo el body hace scroll — el chrome permanece clavado. Eso es lo que la hace leer como ventana
-de aplicación y no como página.
+The terminal window is a **four-row flex column**: title bar (`flex-shrink: 0`) / body (`flex: 1`,
+`overflow-y: auto`) / input (`flex-shrink: 0`) / status bar (`flex-shrink: 0`). Only the body
+scrolls — the chrome stays pinned. That is what makes it read as an application window rather than
+a page.
 
 ---
 
-## 5. Efectos — el recetario CRT
+## 5. Effects — the CRT cookbook
 
-Cinco capas que se acumulan. Aplicadas juntas producen el efecto; aplicadas sueltas, no.
+Five layers that stack. Applied together they produce the effect; applied individually, they do
+not.
 
 ### 5.1 Scanlines
 
@@ -260,8 +263,8 @@ background: repeating-linear-gradient(
 );
 ```
 
-Negro al 15%, 1px sí / 2px no. **Líneas oscuras sobre el contenido**, no líneas verdes: se simula
-la máscara de apertura del tubo, no un láser.
+Black at 15%, 1px on / 2px off. **Dark lines over the content**, not green lines: this simulates
+the tube's aperture grille, not a laser.
 
 ### 5.2 Vignette
 
@@ -270,330 +273,334 @@ la máscara de apertura del tubo, no un láser.
 background: radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,.4) 100%);
 ```
 
-Transparente hasta el 60% del radio, luego cae a negro 40%. Curva el plano.
+Transparent out to 60% of the radius, then falling to black at 40%. It curves the plane.
 
 ### 5.3 Phosphor glow
 
 ```css
 box-shadow:
-  0   0  80px -20px rgba(0,255,65,0.082),  /* halo cercano  */
-  0   0 200px -40px rgba(0,255,65,0.031),  /* halo lejano   */
-  inset 0 0 60px -30px rgba(0,255,65,0.024); /* sangrado interno */
+  0   0  80px -20px rgba(0,255,65,0.082),  /* near halo     */
+  0   0 200px -40px rgba(0,255,65,0.031),  /* far halo      */
+  inset 0 0 60px -30px rgba(0,255,65,0.024); /* inner bleed */
 ```
 
-Tres capas: cerca, lejos y dentro. El `inset` es el que hace que el panel parezca **emitir** luz
-en lugar de estar iluminado. Los spreads negativos mantienen el halo pegado al borde.
+Three layers: near, far and inside. The `inset` is the one that makes the panel look like it
+**emits** light rather than being lit. The negative spreads keep the halo hugging the edge.
 
 ### 5.4 Scan sweep
 
-Barra de **4px** que recorre la ventana en **8s linear infinite**:
+A **4px** bar traveling down the window over **8s linear infinite**:
 
 ```css
 background: linear-gradient(transparent, rgba(0,255,65,0.031), transparent);
 animation: dx-scan 8s linear infinite; /* translateY(-100%) -> translateY(100%) */
 ```
 
-Lento y casi invisible. Si se nota conscientemente, está mal calibrado.
+Slow and nearly invisible. If you consciously notice it, it is miscalibrated.
 
-### 5.5 Blink del cursor
+### 5.5 Cursor blink
 
 ```css
 @keyframes dx-blink { 50% { opacity: 0; } }
 animation: dx-blink 1s step-end infinite;
 ```
 
-**`step-end` es obligatorio.** Un cursor que hace fade se lee como CSS moderno; uno que conmuta
-en seco se lee como hardware. Es un detalle de un carácter y es de los que más aportan.
+**`step-end` is mandatory.** A cursor that fades reads as modern CSS; one that switches hard reads
+as hardware. It is a one-character detail and one of the highest-yield ones.
 
-### 5.6 Micro-interacciones
+### 5.6 Micro-interactions
 
-| Elemento | Comportamiento |
+| Element | Behavior |
 | :-- | :-- |
-| Boot de línea | `opacity 0→1` + `translateY(4px→0)`, 0.25s ease, escalonado por `delay` |
-| Chip hover | `translateX(4px)` + salto de alpha `0c→1a` (fondo) y `33→66` (borde), 0.15s |
-| Botón `:active` | `scale(.97)` global |
-| Scrollbar | 6px, thumb en accent `33`, hover `55`, radio 3px |
+| Line boot | `opacity 0→1` + `translateY(4px→0)`, 0.25s ease, staggered by `delay` |
+| Chip hover | `translateX(4px)` + alpha jump `0c→1a` (background) and `33→66` (border), 0.15s |
+| Button `:active` | Global `scale(.97)` |
+| Scrollbar | 6px, thumb at accent `33`, hover `55`, 3px radius |
 
 ### 5.7 Progress bar
 
-Bloques Unicode, **nunca** un `<progress>`:
+Unicode blocks, **never** a `<progress>`:
 
 ```
 [███████████░░░░░░░░░░░░░░] 45%
 ```
 
-25 caracteres de ancho (`█` llenos, `░` vacíos), pasos **10/25/40/55/70/85/95/100** a **120ms**.
-Los pasos son irregulares a propósito — un progreso lineal se ve falso.
+25 characters wide (`█` filled, `░` empty), steps **10/25/40/55/70/85/95/100** at **120ms**.
+The steps are irregular on purpose — linear progress looks fake.
 
-### 5.8 Variante suave (editorial)
+### 5.8 Soft variant (editorial)
 
-Para superficies de lectura larga el CRT se atenúa:
+For long-form reading surfaces the CRT is dialed down:
 
 ```css
-/* scanline blanco, más espaciado */
+/* white scanline, wider spacing */
 background: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
 background-size: 100% 5px;
 opacity: 0.06;
 
-/* fondo base */
+/* base background */
 background:
   radial-gradient(circle at top, rgba(0,255,65,0.12), transparent 34%),
   linear-gradient(160deg, #030303 0%, #050505 45%, #071108 100%);
 ```
 
-### 5.9 Accesibilidad
+### 5.9 Accessibility
 
-Scan sweep y blink son **puramente decorativos**: se apagan bajo `prefers-reduced-motion` sin
-pérdida de información. Scanlines y vignette pueden quedarse (no se mueven), pero si se reduce
-el contraste del texto por debajo de 4.5:1, se quitan. `tokens.css` ya trae el media query.
+Scan sweep and blink are **purely decorative**: they switch off under `prefers-reduced-motion`
+with no loss of information. Scanlines and vignette can stay (they do not move), but if they drop
+text contrast below 4.5:1, remove them. `tokens.css` already ships the media query.
 
 ---
 
-## 6. Voz y copy
+## 6. Voice and copy
 
-### 6.1 Bilingüe por diseño
+### 6.1 Bilingual by design
 
-**La UI está en inglés. Los easter eggs y los mensajes de consola están en español.**
+**The UI is in English. The easter eggs and console messages are in Spanish.**
 
-No es descuido: es la firma. El sistema se presenta en el idioma neutro del software, y rompe a
-español cuando le habla de tú a tú a quien está hurgando —
+This is not sloppiness: it is the signature. The system presents itself in software's neutral
+language, and breaks into Spanish when it speaks one-to-one to whoever is poking around —
 
 > `👀 Sí, nombramos nuestras variables así a propósito.`
 > `// FIXME: El dev que lee esto aún no ha hecho submit.`
 
-**Preservar esta división al replicar.** No traducir la UI ni anglificar los eggs.
+**Preserve this split when replicating.** Do not translate the UI, and do not anglicize the eggs.
 
-### 6.2 Registro
+### 6.2 Register
 
-- **Imperativos de línea de comandos** para los prompts:
+- **Command-line imperatives** for prompts:
   *"SELECT YOUR WEAPON (Track):"* · *"DEFINE SESSION PARAMETERS (Format):"* · *"Please authenticate."*
-- **Metáforas de build system** para los estados:
+- **Build-system metaphors** for states:
   *Compiling proposal...* · *BUILD SUCCESSFUL ✓* · *payload* · *transmission locked*
-- **Humor seco de dev, nunca cruel.** El sistema se burla de sí mismo y de los rituales del oficio,
-  jamás del usuario: *"node_modules: 847MB. Patience: 0MB."*
-- **Autoconsciente de ser una terminal**: *"You're already in the console. We see you."*
+- **Dry developer humor, never cruel.** The system mocks itself and the rituals of the craft, never
+  the user: *"node_modules: 847MB. Patience: 0MB."*
+- **Self-aware about being a terminal**: *"You're already in the console. We see you."*
 
-### 6.3 Glifos canónicos
+### 6.3 Canonical glyphs
 
-| Glifo | Rol |
+| Glyph | Role |
 | :-- | :-- |
 | `❯` | Prompt |
-| `█` | Cursor (y relleno de progress bar) |
-| `░` | Vacío de progress bar |
-| `[OK]` | Éxito en secuencia de boot |
-| `●` | Indicador de estado en title bar |
-| `✓` | Confirmación |
-| `──  ──` | Regla de sección (canvas) |
-| `[1]` | Índice de opción en chip |
+| `█` | Cursor (and progress bar fill) |
+| `░` | Progress bar empty |
+| `[OK]` | Success in a boot sequence |
+| `●` | Status indicator in the title bar |
+| `✓` | Confirmation |
+| `──  ──` | Section rule (canvas) |
+| `[1]` | Option index in a chip |
 
-### 6.4 Capitalización
+### 6.4 Capitalization
 
-`UPPERCASE` **solo** en prompts y kickers. Sentence case en todo el cuerpo. Los nombres de
-sistema van en `SCREAMING_SNAKE`. Nunca Title Case.
+`UPPERCASE` **only** in prompts and kickers. Sentence case throughout the body. System names go in
+`SCREAMING_SNAKE`. Never Title Case.
 
 ---
 
 ## 7. Slides
 
-El capítulo operativo. Agnóstico de herramienta: tokens + reglas de composición + medidas
-absolutas, traducibles a HTML, Slidev, Reveal, Figma Slides o Keynote.
+The operational chapter. Tool-agnostic: tokens + composition rules + absolute measurements,
+translatable to HTML, Slidev, Reveal, Figma Slides or Keynote.
 
 ### 7.1 Canvas
 
-| Medida | Valor |
+| Measure | Value |
 | :-- | --: |
 | Canvas | 1920 × 1080 (16:9) |
-| Margen seguro | 96px |
-| Columna de contenido | 1728px |
-| Grid de dos columnas | 848px + 32px gap + 848px |
+| Safe margin | 96px |
+| Content column | 1728px |
+| Two-column grid | 848px + 32px gap + 848px |
 
-**Si se escala el deck, se escala el contenedor — nunca los tokens.** Todo se define contra el
-canvas completo y se aplica un `transform: scale()` al conjunto.
+**If you scale the deck, scale the container — never the tokens.** Everything is defined against
+the full canvas, and a `transform: scale()` is applied to the whole thing.
 
-### 7.2 Escala tipográfica de slide
+### 7.2 Slide type scale
 
-`clamp()` no existe fuera de CSS, así que la escala editorial se congela en px:
+`clamp()` does not exist outside CSS, so the editorial scale is frozen into px:
 
-| Token | px | Rol | Leading | Tracking |
+| Token | px | Role | Leading | Tracking |
 | :-- | --: | :-- | --: | --: |
-| `--dx-s-numeral` | 200 | Numeral de divisor de sección | 0.9 | −0.05em |
-| `--dx-s-boot` | 140 | Logotipo / ASCII de apertura | 1.0 | −0.04em |
-| `--dx-s-hero` | 112 | Título de portada | 1.0 | −0.05em |
-| `--dx-s-title` | 72 | Título de slide interior | 1.05 | −0.03em |
-| `--dx-s-lead` | 36 | Subtítulo / bajada | 1.5 | — |
-| `--dx-s-body` | 28 | Cuerpo | 1.6 | — |
-| `--dx-s-code` | 26 | Bloque de código | 1.6 | — |
-| `--dx-s-term` | 24 | Output de terminal | 1.7 | — |
+| `--dx-s-numeral` | 200 | Section divider numeral | 0.9 | −0.05em |
+| `--dx-s-boot` | 140 | Opening logotype / ASCII | 1.0 | −0.04em |
+| `--dx-s-hero` | 112 | Cover title | 1.0 | −0.05em |
+| `--dx-s-title` | 72 | Interior slide title | 1.05 | −0.03em |
+| `--dx-s-lead` | 36 | Subtitle / lead | 1.5 | — |
+| `--dx-s-body` | 28 | Body | 1.6 | — |
+| `--dx-s-code` | 26 | Code block | 1.6 | — |
+| `--dx-s-term` | 24 | Terminal output | 1.7 | — |
 | `--dx-s-kicker` | 20 | Eyebrow | 1.2 | +0.18em |
-| `--dx-s-caption` | 18 | Status bar del deck, pies | 1.4 | +0.05em |
+| `--dx-s-caption` | 18 | Deck status bar, captions | 1.4 | +0.05em |
 
-Ritmo vertical: `24px` entre hermanos, `40px` entre kicker y título, `64px` entre bloques mayores.
+Vertical rhythm: `24px` between siblings, `40px` between kicker and title, `64px` between major
+blocks.
 
-> **Piso de legibilidad:** 24px sobre 1080 ≈ 2.2% de la altura. Por debajo de eso no se lee desde
-> el fondo de una sala. El output de terminal es el elemento más pequeño admisible; nunca bajar de
+> **Legibility floor:** 24px against 1080 ≈ 2.2% of the height. Below that it cannot be read from
+> the back of a room. Terminal output is the smallest admissible element; never go below
 > `--dx-s-term`.
 
-### 7.3 Chrome persistente del deck
+### 7.3 Persistent deck chrome
 
-Cada slide (salvo Boot y Portada) lleva **status bar inferior**, calcada de la ventana de terminal:
+Every slide (except Boot and Cover) carries a **bottom status bar**, traced from the terminal
+window:
 
 ```
   DX_SESSION_OS · v1.0.4                    ███████░░░░░░░░  slide 07/24
 ```
 
-- Altura 56px, fondo `--dx-accent-08`, borde superior `--dx-accent-11`.
-- Texto a 18px en `--dx-text-ghost` (`#444`), tracking `0.05em`.
-- **El progreso usa bloques `█░`, no una barra.** Es el detalle que mantiene la ficción.
+- 56px tall, `--dx-accent-08` background, `--dx-accent-11` top border.
+- 18px text in `--dx-text-ghost` (`#444`), `0.05em` tracking.
+- **Progress uses `█░` blocks, not a bar.** That is the detail that keeps the fiction alive.
 
-### 7.4 Los diez tipos de slide
+### 7.4 The ten slide types
 
-**1 · Boot** — apertura del deck
-Fondo `--dx-void` puro, sin chrome. Logo `_DX` o ASCII centrado a `--dx-s-boot`. Debajo, la
-secuencia de arranque a `--dx-s-term` en `--dx-text-dim`, con los `[OK]` en `--dx-success`,
-revelada línea a línea con el escalonado de 0.25s. Scan sweep activo. Es el único slide que
-puede tardar en "cargar" — esa espera es el gancho.
+**1 · Boot** — the deck's opening
+Pure `--dx-void` background, no chrome. `_DX` logo or centered ASCII at `--dx-s-boot`. Below it,
+the boot sequence at `--dx-s-term` in `--dx-text-dim`, with the `[OK]`s in `--dx-success`,
+revealed line by line with the 0.25s stagger. Scan sweep active. It is the only slide allowed to
+take its time "loading" — that wait is the hook.
 
-**2 · Portada / Hero**
-Kicker en `--dx-accent` arriba (`NOMBRE_DEL_SISTEMA · v1.0.0`), 40px de aire, título a
-`--dx-s-hero` con tracking −0.05em en `--dx-text`. Bajada opcional a `--dx-s-lead` en
-`--dx-ed-text-70`. Fondo editorial con glow radial superior — la receta exacta está en §5.8.
-Alineado a la izquierda contra el margen de 96px —
-**nunca centrado**: el centrado rompe la lógica de terminal.
+**2 · Cover / Hero**
+Kicker in `--dx-accent` on top (`SYSTEM_NAME · v1.0.0`), 40px of air, title at `--dx-s-hero` with
+−0.05em tracking in `--dx-text`. Optional lead at `--dx-s-lead` in `--dx-ed-text-70`. Editorial
+background with the upper radial glow — the exact recipe is in §5.8. Left-aligned against the 96px
+margin — **never centered**: centering breaks the terminal logic.
 
-**3 · Divisor de sección**
-El más gráfico. Numeral gigante a `--dx-s-numeral` en `--dx-accent-33` (no a opacidad plena),
-con el título de sección a `--dx-s-title` superpuesto o adyacente en blanco. Scanlines al máximo.
-Sin status bar — marca la respiración entre actos.
+**3 · Section divider**
+The most graphic one. Giant numeral at `--dx-s-numeral` in `--dx-accent-33` (not at full opacity),
+with the section title at `--dx-s-title` overlaid or adjacent in white. Scanlines at maximum. No
+status bar — it marks the breath between acts.
 
-**4 · Demo de terminal**
-El chrome CRT completo como contenedor: semáforo, title bar con `ssh user@host`, body, status bar.
-Ancho 1440px centrado, radio `--dx-r-window` (12px), borde `--dx-accent-22`, `--dx-glow` aplicado.
-El output a `--dx-s-term` con los colores semánticos del §2.4. Es el slide insignia del sistema.
+**4 · Terminal demo**
+The full CRT chrome as the container: traffic lights, title bar with `ssh user@host`, body, status
+bar. 1440px wide, centered, `--dx-r-window` radius (12px), `--dx-accent-22` border, `--dx-glow`
+applied. Output at `--dx-s-term` using the semantic colors from §2.4. It is the system's flagship
+slide.
 
 **5 · Bullets**
-**No hay viñetas.** Cada punto es un chip: prefijo `[1]` en `--dx-accent` al 50% de opacidad,
-texto en `--dx-text`, fondo `--dx-accent-0c`, borde `--dx-accent-33`, radio 4px, padding 20/28px.
-Apilados con 24px de gap, alineados a la izquierda, ancho ajustado al contenido (no al 100%).
-Máximo cinco por slide.
+**There are no bullets.** Each point is a chip: `[1]` prefix in `--dx-accent` at 50% opacity, text
+in `--dx-text`, `--dx-accent-0c` background, `--dx-accent-33` border, 4px radius, 20/28px padding.
+Stacked with a 24px gap, left-aligned, width fitted to the content (not 100%). Five per slide,
+maximum.
 
-**6 · Código**
-Mono a `--dx-s-code`. Números de línea en `--dx-accent` al 40% (`--dx-accent-66`). Fondo
-`--dx-panel` con borde `--dx-accent-22`, radio 12px, padding 48px. Resaltado de línea: fondo
-`--dx-accent-0c` a todo el ancho. Sin syntax highlighting multicolor — el código va en
-`--dx-text` con los identificadores clave en `--dx-accent`. Más de 12 líneas no cabe legible.
+**6 · Code**
+Mono at `--dx-s-code`. Line numbers in `--dx-accent` at 40% (`--dx-accent-66`). `--dx-panel`
+background with a `--dx-accent-22` border, 12px radius, 48px padding. Line highlight: full-width
+`--dx-accent-0c` background. No multicolor syntax highlighting — code goes in `--dx-text` with the
+key identifiers in `--dx-accent`. More than 12 lines will not fit legibly.
 
-**7 · Stat / métrica**
-Número a `--dx-s-numeral` en `--dx-accent`, label debajo a `--dx-s-kicker` en `--dx-text-muted`
-uppercase con tracking 0.18em. Hasta tres por slide en grid horizontal. El número es el único
-elemento de todo el sistema que usa accent a opacidad plena en gran tamaño — por eso funciona.
+**7 · Stat / metric**
+Number at `--dx-s-numeral` in `--dx-accent`, label below at `--dx-s-kicker` in `--dx-text-muted`,
+uppercase, 0.18em tracking. Up to three per slide in a horizontal grid. That number is the only
+element in the entire system that uses full-opacity accent at large size — which is exactly why it
+works.
 
-**8 · Cita**
-Regla vertical de 2px en `--dx-accent-33` a la izquierda (espeja el tratamiento del abstract en
-el canvas del export card), texto a `--dx-s-lead` en `--dx-ed-text` con comillas rectas `"`,
-atribución debajo a `--dx-s-body` en `--dx-text-muted` precedida de `—`.
+**8 · Quote**
+A 2px vertical rule in `--dx-accent-33` on the left (mirroring how the abstract is treated in the
+export card canvas), text at `--dx-s-lead` in `--dx-ed-text` with straight quotes `"`, attribution
+below at `--dx-s-body` in `--dx-text-muted`, preceded by `—`.
 
-**9 · Comparación**
-Dos panels en grid 848+32+848. Cada uno: fondo `--dx-ed-panel`, borde `--dx-accent-22`, radio
-`--dx-r-soft-xl` (28px), padding 48px. Kicker propio arriba de cada panel — uno en `--dx-accent`,
-el otro en `--dx-accent-alt`, para que el contraste sea de color y no de peso.
+**9 · Comparison**
+Two panels in an 848+32+848 grid. Each one: `--dx-ed-panel` background, `--dx-accent-22` border,
+`--dx-r-soft-xl` radius (28px), 48px padding. Its own kicker above each panel — one in
+`--dx-accent`, the other in `--dx-accent-alt`, so the contrast is carried by color rather than
+weight.
 
-**10 · Cierre / QR**
-La tarjeta azul del share-card: fondo `--dx-qr-blue` (`#114b91`), QR sobre blanco con radio 14px
-e inner padding, label debajo en Arial bold blanco. **Es el único slide donde entra el azul** —
-y la única concesión no-mono. Tamaño mínimo del QR en proyección: 480×480px.
+**10 · Closing / QR**
+The blue share-card: `--dx-qr-blue` background (`#114b91`), QR on white with a 14px radius and
+inner padding, label below in white Arial bold. **It is the only slide where blue appears** — and
+the only non-mono concession. Minimum QR size when projected: 480×480px.
 
-### 7.5 Reglas transversales
+### 7.5 Cross-cutting rules
 
-- **Alineación izquierda por defecto.** El centrado se reserva a Boot, Divisor y Cierre.
-- **Un solo mensaje por slide.** La escala está calibrada para eso; meter dos obliga a bajar de
-  `--dx-s-term` y se pierde la sala.
-- **El accent se gana.** Por slide: máximo un elemento en accent pleno. Todo lo demás, en la
-  escalera de alpha.
-- **Los efectos CRT van en el contenedor del slide, no en los elementos.** Scanlines y vignette
-  como pseudo-elementos del slide completo, `pointer-events: none`, por encima del contenido.
+- **Left-aligned by default.** Centering is reserved for Boot, Divider and Closing.
+- **One message per slide.** The scale is calibrated for that; cramming in two forces you below
+  `--dx-s-term` and you lose the room.
+- **The accent is earned.** Per slide: at most one element at full accent. Everything else lives on
+  the alpha ladder.
+- **CRT effects go on the slide container, not on the elements.** Scanlines and vignette as
+  pseudo-elements of the whole slide, `pointer-events: none`, above the content.
 
-### 7.6 Tabla de traducción por herramienta
+### 7.6 Per-tool translation table
 
-| Concepto | CSS / HTML | Slidev / Reveal | Figma Slides / Keynote |
+| Concept | CSS / HTML | Slidev / Reveal | Figma Slides / Keynote |
 | :-- | :-- | :-- | :-- |
-| Canvas | `1920×1080` + `transform: scale()` | `canvasWidth: 1920` | Tamaño de diapositiva 1920×1080 px |
-| Tokens de color | `var(--dx-*)` de `tokens.css` | Mismo archivo vía `style.css` del tema | Estilos de color locales, importados de `tokens.json` |
-| Escala tipográfica | `var(--dx-s-*)` | Clases de utilidad del tema | Estilos de texto nombrados (`s-hero`, `s-title`…) |
-| Tipos de slide | Clases `.dx-slide--hero` etc. | `layout: hero` en frontmatter | Plantillas de diapositiva (masters) |
-| Scanlines | `::before` con `repeating-linear-gradient` | Igual, en el layout del tema | Rectángulo con relleno de patrón al 15%, bloqueado en el master |
-| Vignette | `::after` con `radial-gradient` | Igual | Elipse con relleno degradado radial, modo multiplicar |
-| Glow | `box-shadow` de 3 capas | Igual | Tres sombras exteriores + una interior en el panel |
-| Scan sweep | `@keyframes dx-scan` | Igual | Omitir (o animación de build en bucle) |
-| Progress bar | Caracteres `█░` | Componente del tema | Campo de texto con `█░` + número de diapositiva |
-| Blink del cursor | `@keyframes` + `step-end` | Igual | Omitir — o dos builds alternando opacidad |
+| Canvas | `1920×1080` + `transform: scale()` | `canvasWidth: 1920` | 1920×1080 px slide size |
+| Color tokens | `var(--dx-*)` from `tokens.css` | Same file via the theme's `style.css` | Local color styles, imported from `tokens.json` |
+| Type scale | `var(--dx-s-*)` | Theme utility classes | Named text styles (`s-hero`, `s-title`…) |
+| Slide types | `.dx-slide--hero` etc. classes | `layout: hero` in frontmatter | Slide templates (masters) |
+| Scanlines | `::before` with `repeating-linear-gradient` | Same, in the theme layout | Rectangle with a pattern fill at 15%, locked in the master |
+| Vignette | `::after` with `radial-gradient` | Same | Ellipse with a radial gradient fill, multiply mode |
+| Glow | 3-layer `box-shadow` | Same | Three outer shadows + one inner shadow on the panel |
+| Scan sweep | `@keyframes dx-scan` | Same | Omit (or a looping build animation) |
+| Progress bar | `█░` characters | Theme component | Text field with `█░` + slide number |
+| Cursor blink | `@keyframes` + `step-end` | Same | Omit — or two builds alternating opacity |
 
-Para Figma/Keynote, `tokens.json` se importa con Style Dictionary o con un plugin de tokens; los
-efectos animados se degradan a estáticos sin que la identidad se resienta (los estáticos —
-scanlines, vignette, glow — son los que cargan el peso visual).
-
----
-
-## 8. Deuda y resoluciones canónicas
-
-El código diverge de sí mismo en varios puntos. Esta sección **fija el valor correcto**. Son
-observaciones documentadas; ningún archivo existente fue modificado al escribir esta biblia.
-
-**8.1 · Dos backgrounds** — `#050505` (`index.css` body, shell de `qr-creator`) vs `#0a0a0a`
-(`CFP_CONFIG.background`, panel de la terminal).
-→ **No es un conflicto: es un elevation ramp.** `#050505` es la página, `#0a0a0a` el panel. Ya
-resuelto en §2.1. Ambos son canónicos, en sus roles.
-
-**8.2 · `muted` tiene tres valores** — `CFP_CONFIG.event.branding.muted` declara `#333333`, pero
-**ese valor no se usa en ninguna parte**: `TermLine` mapea `muted` a `#888`, y `QR_CONFIG.muted`
-es `#7fa88a`.
-→ Canónico: **`#888`** es `--dx-text-muted`. `#333333` se renombra a `--dx-border-subtle` (que es
-su uso real en los controles). `#7fa88a` se scopea como `--dx-ed-muted`, solo editorial.
-
-**8.3 · El manifest contradice la marca** — `public/site.webmanifest` declara
-`"theme_color": "#ffffff"` y `"background_color": "#ffffff"`. En una marca black-first eso
-produce un flash blanco al instalar la PWA y una barra de sistema blanca en Android.
-→ Corrección recomendada: `"background_color": "#050505"`, `"theme_color": "#00FF41"`.
-
-**8.4 · `index.css` es mayormente boilerplate de Vite** — conserva el azul de links `#646cff`
-/ `#535bf2` / `#747bff`, el `background-color: #242424` del `:root`, los botones `#1a1a1a` y un
-bloque `@media (prefers-color-scheme: light)` que pinta fondo `#ffffff` y texto `#213547`.
-Nada de eso pertenece a la marca; el light mode la contradice frontalmente. Solo sobrevive la
-línea que importa: `body { background-color: #050505 }`.
-→ Deuda. Ninguno de esos valores entró en los tokens.
-
-**8.5 · Fuentes con `@import` dentro de `<style>` inyectado** — el `@import` de Google Fonts está
-duplicado en `cfp-terminal.tsx` y `qr-creator.tsx`, dentro de etiquetas `<style>` en el JSX. Es
-render-blocking y se evalúa dos veces.
-→ Deuda. Debería ser un `<link rel="preconnect">` + `<link>` en `index.html`, o self-hosting.
-
-**8.6 · Sin fuente única de tokens** — las dos paletas viven en objetos TS independientes
-(`CFP_CONFIG.event.branding` y `QR_CONFIG`) que ya divergieron.
-→ `design/tokens.css` y `design/tokens.json` son ahora esa fuente. La ruta de convergencia sería
-consumir las custom properties desde los componentes en lugar de literales en JS.
-
-**8.7 · Los dos componentes cargan pesos de fuente distintos** — `cfp-terminal.tsx` pide
-`wght@400;500;700` y `qr-creator.tsx` pide `wght@400;600;700`. Ninguno de los dos usa el peso
-medio de forma explícita, así que hoy la divergencia es invisible — pero en cuanto alguien aplique
-`font-weight: 600` en el primer componente, caerá a un sintético.
-→ Canónico: **`wght@400;600;700`** (§3.3).
-
-**8.8 · La escalera de alpha es implícita** — se construye por concatenación de strings
-(`` `${accent}22` ``), lo que funciona solo porque el accent es hex de 6 dígitos. Frágil ante
-cualquier cambio a `rgb()` o a un color con alpha.
-→ `tokens.css` la materializa como catorce vars nombradas.
+For Figma/Keynote, `tokens.json` imports via Style Dictionary or a tokens plugin; the animated
+effects degrade to static ones without the identity suffering (the static ones — scanlines,
+vignette, glow — are what carry the visual weight).
 
 ---
 
-## Cómo usar esta biblia
+## 8. Debt and canonical resolutions
 
-1. **Para construir slides:** §7 es autosuficiente. Importar `design/tokens.css`, abrir
-   `design/slide-template.html` como referencia viva y partir del tipo de slide más cercano.
-2. **Para replicar la marca en otro producto:** §2.3 (escalera de alpha), §5 (recetario CRT) y
-   §6 (voz) son lo irreductible. Sin esos tres, es solo una UI oscura con verde.
-3. **Para extender el sistema:** añadir el token a `design/tokens.css` primero, regenerar
-   `tokens.json`, y documentar el porqué aquí. Un token sin entrada en esta biblia es deuda desde
-   el día uno.
+The code diverges from itself in several places. This section **pins the correct value**. These
+are documented observations; no existing file was modified while writing this bible.
+
+**8.1 · Two backgrounds** — `#050505` (`index.css` body, `qr-creator` shell) vs `#0a0a0a`
+(`CFP_CONFIG.background`, terminal panel).
+→ **This is not a conflict: it is an elevation ramp.** `#050505` is the page, `#0a0a0a` the panel.
+Already resolved in §2.1. Both are canonical, in their own roles.
+
+**8.2 · `muted` has three values** — `CFP_CONFIG.event.branding.muted` declares `#333333`, but
+**that value is never used anywhere**: `TermLine` maps `muted` to `#888`, and `QR_CONFIG.muted` is
+`#7fa88a`.
+→ Canonical: **`#888`** is `--dx-text-muted`. `#333333` is renamed to `--dx-border-subtle` (which
+is its actual use in the controls). `#7fa88a` is scoped as `--dx-ed-muted`, editorial only.
+
+**8.3 · The manifest contradicts the brand** — `public/site.webmanifest` declares
+`"theme_color": "#ffffff"` and `"background_color": "#ffffff"`. In a black-first brand that
+produces a white flash when installing the PWA, and a white system bar on Android.
+→ Recommended fix: `"background_color": "#050505"`, `"theme_color": "#00FF41"`.
+
+**8.4 · `index.css` is mostly Vite boilerplate** — it still carries the link blues `#646cff` /
+`#535bf2` / `#747bff`, the `:root`'s `background-color: #242424`, the `#1a1a1a` buttons and an
+`@media (prefers-color-scheme: light)` block that paints a `#ffffff` background with `#213547`
+text. None of that belongs to the brand, and the light mode contradicts it head-on. Only the line
+that matters survives: `body { background-color: #050505 }`.
+→ Debt. None of those values made it into the tokens.
+
+**8.5 · Fonts loaded with `@import` inside an injected `<style>`** — the Google Fonts `@import` is
+duplicated across `cfp-terminal.tsx` and `qr-creator.tsx`, inside `<style>` tags in the JSX. It is
+render-blocking and evaluated twice.
+→ Debt. It should be a `<link rel="preconnect">` + `<link>` in `index.html`, or self-hosted.
+
+**8.6 · No single source of tokens** — the two palettes live in independent TS objects
+(`CFP_CONFIG.event.branding` and `QR_CONFIG`) that have already diverged.
+→ `design/tokens.css` and `design/tokens.json` are now that source. The convergence path would be
+to consume the custom properties from the components instead of JS literals.
+
+**8.7 · The two components load different font weights** — `cfp-terminal.tsx` requests
+`wght@400;500;700` and `qr-creator.tsx` requests `wght@400;600;700`. Neither uses the medium
+weight explicitly, so today the divergence is invisible — but the moment someone applies
+`font-weight: 600` in the first component, it will fall back to a synthetic.
+→ Canonical: **`wght@400;600;700`** (§3.3).
+
+**8.8 · The alpha ladder is implicit** — it is built by string concatenation
+(`` `${accent}22` ``), which only works because the accent is a 6-digit hex. Fragile against any
+change to `rgb()` or to a color with alpha.
+→ `tokens.css` materializes it as fourteen named vars.
 
 ---
 
-*Extraído de `felipe-parra/webdx` · Autor de la marca: Felipe Parra*
+## How to use this bible
+
+1. **To build slides:** §7 is self-sufficient. Import `design/tokens.css`, open
+   `design/slide-template.html` as a living reference, and start from the closest slide type.
+2. **To replicate the brand in another product:** §2.3 (the alpha ladder), §5 (the CRT cookbook)
+   and §6 (voice) are the irreducible core. Without those three, it is just a dark UI with green
+   in it.
+3. **To extend the system:** add the token to `design/tokens.css` first, regenerate `tokens.json`,
+   and document the reasoning here. A token with no entry in this bible is debt from day one.
+
+---
+
+*Extracted from `felipe-parra/webdx` · Brand author: Felipe Parra*
