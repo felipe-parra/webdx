@@ -1,0 +1,269 @@
+/* ============================================================================
+   DX_SESSION_OS — Design Tokens
+   Source: extracted from src/components/cfp-terminal.tsx, src/components/qr-creator.tsx,
+           src/index.css. See DESIGN.md for the reasoning behind each value.
+
+   Golden rule: the accent almost never goes to full opacity. Only text, prompt,
+   cursor and the primary button fill. Everything structural lives between 2% and 13%.
+   ========================================================================= */
+
+:root {
+  /* ---------------------------------------------------------------------
+     COLOR · Elevation ramp
+     These are not variations of the same black: they are four depth levels.
+     --------------------------------------------------------------------- */
+  --dx-void:          #050505; /* the page / absolute background */
+  --dx-panel:         #0a0a0a; /* terminal window, cards */
+  --dx-chrome:        #111111; /* title bar, status bar */
+  --dx-surface-alt:   #161616; /* raised surface inside a panel */
+  --dx-abyss:         #030303; /* gradient stop only */
+  --dx-void-green:    #071108; /* black with a green tint, gradient stop */
+
+  /* ---------------------------------------------------------------------
+     COLOR · Accent
+     --------------------------------------------------------------------- */
+  --dx-accent:        #00FF41; /* phosphor green — the brand color */
+  --dx-accent-alt:    #FFB000; /* amber — secondary accent, warn */
+  --dx-on-accent:     #041106; /* text on an accent fill (never #000) */
+
+  /* ---------------------------------------------------------------------
+     COLOR · The accent alpha ladder
+     Hex suffixes exactly as they appear in the code. The name carries the
+     suffix, not the percentage, so the mapping back to source is literal.
+     --------------------------------------------------------------------- */
+  --dx-accent-06: rgba(0, 255, 65, 0.024); /* inner glow */
+  --dx-accent-08: rgba(0, 255, 65, 0.031); /* status bar background · scan sweep */
+  --dx-accent-0a: rgba(0, 255, 65, 0.039); /* input top border */
+  --dx-accent-0c: rgba(0, 255, 65, 0.047); /* chip background at rest */
+  --dx-accent-11: rgba(0, 255, 65, 0.067); /* status bar border */
+  --dx-accent-15: rgba(0, 255, 65, 0.082); /* title bar bottom border · glow */
+  --dx-accent-18: rgba(0, 255, 65, 0.094); /* badge fill */
+  --dx-accent-1a: rgba(0, 255, 65, 0.102); /* chip background on hover */
+  --dx-accent-22: rgba(0, 255, 65, 0.133); /* window border */
+  --dx-accent-33: rgba(0, 255, 65, 0.200); /* scrollbar · quote rule */
+  --dx-accent-44: rgba(0, 255, 65, 0.267); /* badge border */
+  --dx-accent-55: rgba(0, 255, 65, 0.333); /* scrollbar hover */
+  --dx-accent-66: rgba(0, 255, 65, 0.400); /* chip border on hover */
+  --dx-accent-99: rgba(0, 255, 65, 0.600); /* secondary label on black */
+
+  /* ---------------------------------------------------------------------
+     COLOR · Semantic line colors (TermLine's styleMap)
+     error / success / info are inherited from the Dracula palette.
+     --------------------------------------------------------------------- */
+  --dx-text:          #ccc;    /* default terminal text */
+  --dx-text-muted:    #888;    /* muted — the value actually in use */
+  --dx-text-dim:      #666;    /* dim */
+  --dx-text-faint:    #555;    /* chrome labels */
+  --dx-text-ghost:    #444;    /* status bar · placeholder */
+  --dx-border-subtle: #333;    /* neutral control borders */
+
+  --dx-error:         #ff5555; /* Dracula red */
+  --dx-success:       #50fa7b; /* Dracula green */
+  --dx-info:          #8be9fd; /* Dracula cyan */
+  --dx-warn:          var(--dx-accent-alt);
+
+  /* Error surface (forms) */
+  --dx-error-bg:      rgba(255, 85, 85, 0.12);
+  --dx-error-border:  rgba(255, 85, 85, 0.28);
+  --dx-error-text:    #ff9a9a;
+
+  /* ---------------------------------------------------------------------
+     COLOR · System chrome (macOS traffic lights) and badges
+     --------------------------------------------------------------------- */
+  --dx-traffic-red:    #ff5f57;
+  --dx-traffic-yellow: #ffbd2e;
+  --dx-traffic-green:  #28c840;
+  --dx-badge-cyan:     #00FFFF;
+
+  /* ---------------------------------------------------------------------
+     COLOR · Editorial variant (qr-creator)
+     Heavily desaturated green on black. Coexists with the terminal scale.
+     --------------------------------------------------------------------- */
+  --dx-ed-text:       #e8ffe8;
+  --dx-ed-text-80:    rgba(232, 255, 232, 0.78);
+  --dx-ed-text-70:    rgba(232, 255, 232, 0.72);
+  --dx-ed-text-60:    rgba(232, 255, 232, 0.64);
+  --dx-ed-muted:      #7fa88a;
+  --dx-ed-panel:      rgba(10, 14, 10, 0.92);
+  --dx-ed-panel-alt:  rgba(12, 18, 12, 0.96);
+  --dx-ed-fill:       rgba(255, 255, 255, 0.03); /* input/card fill */
+  --dx-ed-fill-soft:  rgba(255, 255, 255, 0.02);
+  --dx-ed-fill-hover: rgba(255, 255, 255, 0.04);
+
+  /* ---------------------------------------------------------------------
+     COLOR · QR share-card sub-brand
+     NOT core tokens. They apply only to the shareable QR card.
+     Using them outside that context breaks the brand.
+     --------------------------------------------------------------------- */
+  --dx-qr-blue:       #114b91;
+  --dx-qr-blue-dark:  #0a3f7f;
+  --dx-qr-blue-light: #1c63b4;
+  --dx-qr-paper:      #ffffff;
+  --dx-qr-preview-bg: #f2fff4;
+
+  /* ---------------------------------------------------------------------
+     TYPOGRAPHY
+     --------------------------------------------------------------------- */
+  --dx-font-mono: 'Fira Code', 'JetBrains Mono', 'Cascadia Code', monospace;
+  /* The only non-mono exception, for scannability at a distance: */
+  --dx-font-display-alt: Arial, Helvetica, sans-serif;
+
+  /* TERMINAL scale — dense, functional, generous line-height */
+  --dx-t-status:  10px;
+  --dx-t-chrome:  12px;
+  --dx-t-body:    13.5px;
+  --dx-lh-term:   1.7;
+  --dx-ls-chrome: 1px;
+  --dx-ls-status: 0.5px;
+
+  /* EDITORIAL scale — hero, negative tracking, tight leading */
+  --dx-e-hero:    clamp(34px, 5vw, 66px);
+  --dx-e-title:   clamp(28px, 4vw, 44px);
+  --dx-e-lead:    clamp(15px, 2vw, 18px);
+  --dx-lh-hero:   1;
+  --dx-lh-title:  1.05;
+  --dx-lh-body:   1.7;
+  --dx-ls-hero:   -0.05em;
+
+  /* Kicker / eyebrow — the connective tissue between both scales */
+  --dx-kicker-size: 12px;
+  --dx-ls-kicker:   0.12em;
+  --dx-ls-kicker-lg: 0.18em;
+
+  /* ---------------------------------------------------------------------
+     GEOMETRY · Two radius languages
+     Rule: terminal chrome → sharp. Content surface → soft.
+     --------------------------------------------------------------------- */
+  --dx-r-sharp-sm: 3px;  /* scrollbar */
+  --dx-r-sharp:    4px;  /* chips, badges */
+  --dx-r-window:   12px; /* terminal window */
+
+  --dx-r-soft-sm:  14px; /* buttons */
+  --dx-r-soft:     16px; /* inputs */
+  --dx-r-soft-lg:  18px; /* inner cards */
+  --dx-r-soft-xl:  28px; /* panels */
+
+  /* ---------------------------------------------------------------------
+     SPACING
+     --------------------------------------------------------------------- */
+  --dx-space-1: 8px;
+  --dx-space-2: 10px;
+  --dx-space-3: 12px;
+  --dx-space-4: 14px;
+  --dx-space-5: 16px;
+  --dx-space-6: 18px;
+  --dx-space-7: 20px;
+  --dx-space-8: 24px;
+  --dx-space-9: 32px;
+
+  /* ---------------------------------------------------------------------
+     LAYOUT
+     --------------------------------------------------------------------- */
+  --dx-w-terminal-max: 900px;
+  --dx-w-terminal-min: 320px;
+  --dx-h-terminal-max: 800px;
+  --dx-w-shell-max:    1180px;
+
+  /* ---------------------------------------------------------------------
+     EFFECTS
+     --------------------------------------------------------------------- */
+  --dx-glow: 0 0 80px -20px var(--dx-accent-15),
+             0 0 200px -40px var(--dx-accent-08),
+             inset 0 0 60px -30px var(--dx-accent-06);
+
+  --dx-shadow-panel: 0 40px 120px rgba(0, 0, 0, 0.55),
+                     inset 0 1px 0 rgba(255, 255, 255, 0.03),
+                     0 0 0 1px rgba(0, 255, 65, 0.06);
+
+  --dx-scanlines: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15) 0px, rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px, transparent 3px
+  );
+
+  --dx-vignette: radial-gradient(
+    ellipse at center, transparent 60%, rgba(0, 0, 0, 0.4) 100%
+  );
+
+  /* Soft variant (editorial) */
+  --dx-scanlines-soft: linear-gradient(
+    rgba(255, 255, 255, 0.03) 1px, transparent 1px
+  );
+  --dx-bg-editorial:
+    radial-gradient(circle at top, rgba(0, 255, 65, 0.12), transparent 34%),
+    linear-gradient(160deg, #030303 0%, #050505 45%, #071108 100%);
+
+  /* ---------------------------------------------------------------------
+     MOTION
+     --------------------------------------------------------------------- */
+  --dx-dur-instant: 0.15s;  /* chip hover, buttons */
+  --dx-dur-fast:    0.25s;  /* line boot reveal */
+  --dx-dur-scan:    8s;     /* scan sweep travel */
+  --dx-dur-blink:   1s;     /* cursor blink */
+  --dx-ease:        ease;
+  --dx-step-blink:  step-end; /* NOT a fade — this is what makes it read as CRT */
+
+  /* ---------------------------------------------------------------------
+     SLIDES · Absolute scale for a 1920x1080 canvas
+     clamp() does not exist outside CSS, so the editorial scale is frozen
+     into px. These values assume the full canvas; if you scale the deck,
+     you scale the container, never the tokens.
+     --------------------------------------------------------------------- */
+  --dx-slide-w:        1920px;
+  --dx-slide-h:        1080px;
+  --dx-slide-margin:   96px;
+  --dx-slide-column:   1728px;
+
+  --dx-s-numeral:  200px;
+  --dx-s-boot:     140px;
+  --dx-s-hero:     112px;
+  --dx-s-title:     72px;
+  --dx-s-lead:      36px;
+  --dx-s-body:      28px;
+  --dx-s-code:      26px;
+  --dx-s-term:      24px;
+  --dx-s-kicker:    20px;
+  --dx-s-caption:   18px;
+
+  --dx-s-stack-1:   24px;
+  --dx-s-stack-2:   40px;
+  --dx-s-stack-3:   64px;
+}
+
+/* ============================================================================
+   CANONICAL ANIMATIONS
+   ========================================================================= */
+
+@keyframes dx-blink { 50% { opacity: 0; } }
+
+@keyframes dx-scan {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+@keyframes dx-reveal {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================================
+   ACCESSIBILITY
+   Scan sweep and blink are decorative. They switch off with no loss of meaning.
+   ========================================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dx-dur-instant: 0s;
+    --dx-dur-fast: 0s;
+    /* scan sweep and blink are purely decorative: they are switched off at the
+       token level, so any consumer using var(--dx-dur-*) is covered without
+       depending on how it named its classes. */
+    --dx-dur-scan: 0s;
+    --dx-dur-blink: 0s;
+  }
+  [class*="dx-scan"],
+  [class*="dx-blink"] {
+    animation: none !important;
+  }
+  .dx-blink { opacity: 0.7; }
+}

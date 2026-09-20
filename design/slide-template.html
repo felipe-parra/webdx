@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DX_SLIDE_KIT — living reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="tokens.css" />
+<style>
+/* ===========================================================================
+   DX_SLIDE_KIT — the 10 slide types from DESIGN.md §7
+   Every value comes from tokens.css. A literal in here is a bug.
+   =========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--dx-void); }
+
+body {
+  margin: 0;
+  background: var(--dx-void);
+  color: var(--dx-text);
+  font-family: var(--dx-font-mono);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- reference toolbar (not part of the brand) --------------------------- */
+.kit-bar {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; gap: var(--dx-space-4);
+  padding: var(--dx-space-3) var(--dx-space-6);
+  background: var(--dx-chrome);
+  border-bottom: 1px solid var(--dx-accent-15);
+  font-size: var(--dx-t-chrome);
+  letter-spacing: var(--dx-ls-chrome);
+  color: var(--dx-text-faint);
+  text-transform: uppercase;
+}
+.kit-bar strong { color: var(--dx-accent); font-weight: 600; }
+.kit-bar button {
+  font: inherit; letter-spacing: inherit; text-transform: inherit;
+  color: var(--dx-text-muted);
+  background: var(--dx-accent-0c);
+  border: 1px solid var(--dx-accent-33);
+  border-radius: var(--dx-r-sharp);
+  padding: 6px var(--dx-space-3);
+  cursor: pointer;
+  transition: all var(--dx-dur-fast) var(--dx-ease);
+}
+.kit-bar button:hover { background: var(--dx-accent-1a); border-color: var(--dx-accent-66); color: var(--dx-text); }
+.kit-bar button[aria-pressed="true"] { color: var(--dx-accent); border-color: var(--dx-accent-66); }
+.kit-bar .kit-spacer { margin-left: auto; }
+
+/* --- deck / scaling ------------------------------------------------------ */
+.deck { --fit: 1; padding: var(--dx-space-6) 0 var(--dx-space-9); }
+
+.frame {
+  width: calc(var(--dx-slide-w) * var(--fit));
+  height: calc(var(--dx-slide-h) * var(--fit));
+  margin: 0 auto var(--dx-space-6);
+  position: relative;
+}
+.frame > .caption {
+  position: absolute; top: calc(-1 * var(--dx-space-5)); left: 0;
+  font-size: var(--dx-t-chrome);
+  letter-spacing: var(--dx-ls-kicker);
+  text-transform: uppercase;
+  color: var(--dx-text-ghost);
+}
+
+/* --- the slide ----------------------------------------------------------- */
+.slide {
+  width: var(--dx-slide-w);
+  height: var(--dx-slide-h);
+  transform: scale(var(--fit));
+  transform-origin: top left;
+  position: relative;
+  overflow: hidden;
+  background: var(--dx-void);
+  border: 1px solid var(--dx-accent-22);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--dx-slide-margin);
+}
+
+/* CRT effects: on the slide container, never on the elements (§7.5) */
+.crt-on .slide::before {
+  content: ""; position: absolute; inset: 0; z-index: 2;
+  pointer-events: none;
+  background: var(--dx-scanlines);
+}
+.crt-on .slide::after {
+  content: ""; position: absolute; inset: 0; z-index: 3;
+  pointer-events: none;
+  background: var(--dx-vignette);
+}
+.slide > * { position: relative; z-index: 1; }
+
+.sweep {
+  position: absolute; left: 0; right: 0; top: 0; height: 4px;
+  z-index: 4; pointer-events: none;
+  background: linear-gradient(transparent, var(--dx-accent-08), transparent);
+  animation: dx-scan var(--dx-dur-scan) linear infinite;
+}
+.crt-off .sweep { display: none; }
+
+/* --- primitives ---------------------------------------------------------- */
+.kicker {
+  font-size: var(--dx-s-kicker);
+  letter-spacing: var(--dx-ls-kicker-lg);
+  text-transform: uppercase;
+  color: var(--dx-accent);
+  margin: 0 0 var(--dx-s-stack-2);
+  font-weight: 600;
+}
+.kicker--alt { color: var(--dx-accent-alt); }
+
+.hero {
+  font-size: var(--dx-s-hero);
+  line-height: var(--dx-lh-hero);
+  letter-spacing: var(--dx-ls-hero);
+  color: var(--dx-text);
+  margin: 0;
+  font-weight: 700;   /* §3.3 — hero is display */
+}
+.title {
+  font-size: var(--dx-s-title);
+  line-height: var(--dx-lh-title);
+  letter-spacing: -0.03em;
+  color: var(--dx-text);
+  margin: 0 0 var(--dx-s-stack-3);
+  font-weight: 600;
+}
+.lead {
+  font-size: var(--dx-s-lead);
+  line-height: var(--dx-lh-body);
+  color: var(--dx-ed-text-70);
+  margin: var(--dx-s-stack-2) 0 0;
+  max-width: 1200px;
+}
+.term { font-size: var(--dx-s-term); line-height: var(--dx-lh-term); }
+
+/* --- deck status bar (§7.3) ---------------------------------------------- */
+.deck-status {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 5;
+  height: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--dx-slide-margin);
+  background: var(--dx-accent-08);
+  border-top: 1px solid var(--dx-accent-11);
+  font-size: var(--dx-s-caption);
+  letter-spacing: 0.05em;
+  color: var(--dx-text-ghost);
+}
+.deck-status .meter { color: var(--dx-accent-66); letter-spacing: 0; }
+
+/* =========================== 1 · BOOT ==================================== */
+.slide--boot { align-items: center; text-align: center; border-color: var(--dx-accent-15); }
+.boot-mark {
+  font-size: var(--dx-s-boot);
+  line-height: var(--dx-lh-hero);
+  letter-spacing: -0.04em;
+  font-weight: 700;
+  color: var(--dx-accent);
+  margin: 0 0 var(--dx-s-stack-3);
+}
+.boot-log { text-align: left; color: var(--dx-text-dim); }
+.boot-log div {
+  animation: dx-reveal var(--dx-dur-instant) var(--dx-ease) backwards;
+  margin-bottom: 6px;
+}
+.ok { color: var(--dx-success); }
+
+/* =========================== 2 · HERO ==================================== */
+.slide--hero { background: var(--dx-bg-editorial); }
+
+/* =========================== 3 · DIVIDER ================================= */
+.slide--divider { justify-content: center; }
+.divider-row { display: flex; align-items: baseline; gap: var(--dx-space-8); }
+.numeral {
+  font-size: var(--dx-s-numeral);
+  line-height: 0.9;
+  letter-spacing: var(--dx-ls-hero);
+  font-weight: 700;
+  color: var(--dx-accent-33);
+}
+
+/* =========================== 4 · TERMINAL ================================ */
+.slide--terminal { align-items: center; justify-content: center; }
+.window {
+  width: 1440px;
+  height: 760px;
+  display: flex; flex-direction: column;
+  background: var(--dx-panel);
+  border: 1px solid var(--dx-accent-22);
+  border-radius: var(--dx-r-window);
+  box-shadow: var(--dx-glow);
+  overflow: hidden;
+}
+.window-bar {
+  flex-shrink: 0;
+  display: flex; align-items: center; gap: var(--dx-space-3);
+  padding: var(--dx-space-4) var(--dx-space-5);
+  background: var(--dx-chrome);
+  border-bottom: 1px solid var(--dx-accent-15);
+  font-size: var(--dx-s-caption);
+  letter-spacing: var(--dx-ls-chrome);
+  color: var(--dx-text-faint);
+}
+.lights { display: flex; gap: 6px; }
+.lights i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+.lights i:nth-child(1) { background: var(--dx-traffic-red); }
+.lights i:nth-child(2) { background: var(--dx-traffic-yellow); }
+.lights i:nth-child(3) { background: var(--dx-traffic-green); }
+.window-bar .host { margin-left: auto; color: var(--dx-text-ghost); }
+.window-body { flex: 1; overflow: hidden; padding: var(--dx-space-6); }
+.window-body div { margin-bottom: 8px; }
+.window-status {
+  flex-shrink: 0;
+  display: flex; justify-content: space-between;
+  padding: var(--dx-space-3) var(--dx-space-5);
+  background: var(--dx-accent-08);
+  border-top: 1px solid var(--dx-accent-11);
+  font-size: var(--dx-s-caption);
+  letter-spacing: var(--dx-ls-status);
+  color: var(--dx-text-ghost);
+}
+.c-accent { color: var(--dx-accent); }
+.c-dim    { color: var(--dx-text-dim); }
+.c-muted  { color: var(--dx-text-muted); }
+.c-error  { color: var(--dx-error); }
+.c-success{ color: var(--dx-success); }
+.c-info   { color: var(--dx-info); }
+.c-warn   { color: var(--dx-warn); }
+.cursor { animation: dx-blink var(--dx-dur-blink) var(--dx-step-blink) infinite; }
+
+/* =========================== 5 · BULLETS ================================= */
+.chips { display: flex; flex-direction: column; align-items: flex-start; gap: var(--dx-s-stack-1); }
+.chip {
+  display: flex; align-items: baseline; gap: var(--dx-space-4);
+  font-size: var(--dx-s-body);
+  padding: 20px 28px;
+  background: var(--dx-accent-0c);
+  border: 1px solid var(--dx-accent-33);
+  border-radius: var(--dx-r-sharp);
+  transition: transform var(--dx-dur-fast) var(--dx-ease),
+              background var(--dx-dur-fast) var(--dx-ease),
+              border-color var(--dx-dur-fast) var(--dx-ease);
+}
+.chip:hover { transform: translateX(4px); background: var(--dx-accent-1a); border-color: var(--dx-accent-66); }
+.chip .idx { color: var(--dx-accent); opacity: 0.5; }
+
+/* =========================== 6 · CODE ==================================== */
+.code {
+  background: var(--dx-panel);
+  border: 1px solid var(--dx-accent-22);
+  border-radius: var(--dx-r-window);
+  padding: var(--dx-space-9);
+  font-size: var(--dx-s-code);
+  line-height: var(--dx-lh-body);
+  overflow: hidden;
+}
+.code .ln { display: flex; gap: var(--dx-space-6); }
+.code .ln > .n { color: var(--dx-accent-66); user-select: none; min-width: 2ch; text-align: right; }
+.code .ln--hl { background: var(--dx-accent-0c); margin: 0 calc(-1 * var(--dx-space-9)); padding: 0 var(--dx-space-9); }
+
+/* =========================== 7 · STATS =================================== */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--dx-space-8); }
+.stat .n {
+  font-size: var(--dx-s-numeral);
+  line-height: 0.9;
+  letter-spacing: var(--dx-ls-hero);
+  font-weight: 700;
+  color: var(--dx-accent);
+}
+.stat .l {
+  margin-top: var(--dx-s-stack-1);
+  font-size: var(--dx-s-kicker);
+  letter-spacing: var(--dx-ls-kicker-lg);
+  text-transform: uppercase;
+  color: var(--dx-text-muted);
+}
+
+/* =========================== 8 · QUOTE =================================== */
+.quote { border-left: 2px solid var(--dx-accent-33); padding-left: var(--dx-space-8); max-width: 1400px; }
+.quote p {
+  font-size: var(--dx-s-lead);
+  line-height: var(--dx-lh-body);
+  color: var(--dx-ed-text);
+  margin: 0;
+}
+.quote cite {
+  display: block;
+  margin-top: var(--dx-s-stack-2);
+  font-size: var(--dx-s-body);
+  font-style: normal;
+  color: var(--dx-text-muted);
+}
+
+/* =========================== 9 · COMPARISON ============================== */
+.compare { display: grid; grid-template-columns: 848px 848px; gap: var(--dx-space-8); }
+.panel {
+  background: var(--dx-ed-panel);
+  border: 1px solid var(--dx-accent-22);
+  border-radius: var(--dx-r-soft-xl);
+  padding: var(--dx-space-9);
+}
+.panel ul { margin: 0; padding-left: 1.2em; font-size: var(--dx-s-body); line-height: 1.9; color: var(--dx-ed-text-80); }
+
+/* =========================== 10 · CLOSING / QR =========================== */
+.slide--closing { align-items: center; justify-content: center; text-align: center; }
+.qr-card {
+  background: var(--dx-qr-blue);
+  border-radius: var(--dx-r-soft-xl);
+  padding: var(--dx-space-9);
+  display: flex; flex-direction: column; align-items: center; gap: var(--dx-space-6);
+}
+.qr { width: 480px; height: 480px; background: var(--dx-qr-paper); border-radius: var(--dx-r-soft); padding: 24px; }
+.qr-grid { width: 100%; height: 100%; display: grid; grid-template-columns: repeat(21, 1fr); }
+.qr-grid i { display: block; }
+.qr-grid i.on { background: #000; }
+.qr-label {
+  font-family: var(--dx-font-display-alt);
+  font-weight: 700;
+  font-size: 40px;
+  color: #fff;
+  letter-spacing: 0.02em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-log div { animation: none; }
+  /* at duration 0 the sweep freezes in its initial state and shows up as a
+     static line on the edge, so it is hidden instead. Scanlines and vignette
+     stay — they do not move, and they carry the CRT's visual weight (§5.9). */
+  .sweep { display: none; }
+}
+</style>
+</head>
+<body class="crt-on">
+
+<div class="kit-bar">
+  <strong>DX_SLIDE_KIT</strong>
+  <span>v1.0.0 · 10 types · 1920×1080</span>
+  <span class="kit-spacer"></span>
+  <button id="t-crt" aria-pressed="true">CRT</button>
+  <button id="t-motion" aria-pressed="true">Motion</button>
+</div>
+
+<div class="deck" id="deck">
+
+  <!-- ============ 1 · BOOT ============ -->
+  <div class="frame"><span class="caption">01 · boot</span>
+    <section class="slide slide--boot">
+      <div class="sweep"></div>
+      <p class="boot-mark">_DX</p>
+      <div class="boot-log term">
+        <div style="animation-delay:.0s"><span class="c-dim">booting</span> DX_SESSION_OS <span class="c-dim">v1.0.4</span></div>
+        <div style="animation-delay:.25s"><span class="ok">[OK]</span> mounting /dev/phosphor</div>
+        <div style="animation-delay:.5s"><span class="ok">[OK]</span> calibrating scanlines</div>
+        <div style="animation-delay:.75s"><span class="ok">[OK]</span> loading speaker.profile</div>
+        <div style="animation-delay:1s"><span class="c-accent">❯</span> <span class="cursor">█</span></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ 2 · HERO ============ -->
+  <div class="frame"><span class="caption">02 · cover / hero</span>
+    <section class="slide slide--hero">
+      <div class="sweep"></div>
+      <p class="kicker">DX_SESSION_OS · v1.0.4</p>
+      <h1 class="hero">Developer<br />Experience<br />as a product</h1>
+      <p class="lead">Why the tool you use every day deserves the same design as the one you sell to your users.</p>
+    </section>
+  </div>
+
+  <!-- ============ 3 · DIVIDER ============ -->
+  <div class="frame"><span class="caption">03 · section divider</span>
+    <section class="slide slide--divider">
+      <div class="sweep"></div>
+      <div class="divider-row">
+        <span class="numeral">02</span>
+        <div>
+          <p class="kicker kicker--alt">Section</p>
+          <h2 class="title" style="margin:0">The real cost<br />of friction</h2>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ 4 · TERMINAL ============ -->
+  <div class="frame"><span class="caption">04 · terminal demo</span>
+    <section class="slide slide--terminal">
+      <div class="sweep"></div>
+      <div class="window">
+        <div class="window-bar">
+          <span class="lights"><i></i><i></i><i></i></span>
+          <span>DX_SESSION_CFP</span>
+          <span class="host">ssh cfp@dx.internal</span>
+        </div>
+        <div class="window-body term">
+          <div><span class="c-accent">❯</span> pnpm build</div>
+          <div class="c-dim">Compiling proposal...</div>
+          <div><span class="c-info">info</span>  resolved 412 modules</div>
+          <div><span class="c-warn">warn</span>  node_modules: 847MB. Patience: 0MB.</div>
+          <div><span class="c-error">error</span> missing abstract for track "platform"</div>
+          <div><span class="c-muted">      → add one with `dx cfp edit --abstract`</div>
+          <div class="c-success">BUILD SUCCESSFUL ✓</div>
+          <div><span class="c-accent">❯</span> <span class="cursor">█</span></div>
+        </div>
+        <div class="window-status">
+          <span>DX_SESSION_OS v1.0.4</span>
+          <span>● ready</span>
+        </div>
+      </div>
+      <div class="deck-status">
+        <span>DX_SESSION_OS · v1.0.4</span>
+        <span class="meter">███████░░░░░░░░ &nbsp;slide 04/10</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ 5 · BULLETS ============ -->
+  <div class="frame"><span class="caption">05 · bullets (chips)</span>
+    <section class="slide">
+      <div class="sweep"></div>
+      <p class="kicker">What breaks</p>
+      <h2 class="title">Four frictions nobody measures</h2>
+      <div class="chips">
+        <div class="chip"><span class="idx">[1]</span><span>Onboarding takes three days and nobody times it</span></div>
+        <div class="chip"><span class="idx">[2]</span><span>The local build does not match CI</span></div>
+        <div class="chip"><span class="idx">[3]</span><span>Errors read like stack traces, not like instructions</span></div>
+        <div class="chip"><span class="idx">[4]</span><span>Nobody owns the internal tool</span></div>
+      </div>
+      <div class="deck-status">
+        <span>DX_SESSION_OS · v1.0.4</span>
+        <span class="meter">████████░░░░░░░ &nbsp;slide 05/10</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ 6 · CODE ============ -->
+  <div class="frame"><span class="caption">06 · code</span>
+    <section class="slide">
+      <div class="sweep"></div>
+      <p class="kicker">Before / after</p>
+      <h2 class="title">The error as an instruction</h2>
+      <div class="code">
+        <div class="ln"><span class="n">1</span><span><span class="c-accent">export function</span> resolveConfig(path) {</span></div>
+        <div class="ln"><span class="n">2</span><span>&nbsp;&nbsp;<span class="c-accent">const</span> cfg = read(path);</span></div>
+        <div class="ln ln--hl"><span class="n">3</span><span>&nbsp;&nbsp;<span class="c-accent">if</span> (!cfg) <span class="c-accent">throw new</span> DxError(</span></div>
+        <div class="ln ln--hl"><span class="n">4</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-success">`No config at ${'{'}path{'}'}. Run: dx init`</span></span></div>
+        <div class="ln ln--hl"><span class="n">5</span><span>&nbsp;&nbsp;);</span></div>
+        <div class="ln"><span class="n">6</span><span>&nbsp;&nbsp;<span class="c-accent">return</span> cfg;</span></div>
+        <div class="ln"><span class="n">7</span><span>}</span></div>
+      </div>
+      <div class="deck-status">
+        <span>DX_SESSION_OS · v1.0.4</span>
+        <span class="meter">█████████░░░░░░ &nbsp;slide 06/10</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ 7 · STATS ============ -->
+  <div class="frame"><span class="caption">07 · stat / metric</span>
+    <section class="slide">
+      <div class="sweep"></div>
+      <p class="kicker">Measured across 6 teams</p>
+      <h2 class="title">What it costs not to measure it</h2>
+      <div class="stats">
+        <div class="stat"><div class="n">3d</div><div class="l">Onboarding</div></div>
+        <div class="stat"><div class="n">41%</div><div class="l">Broken builds</div></div>
+        <div class="stat"><div class="n">0</div><div class="l">Assigned owners</div></div>
+      </div>
+      <div class="deck-status">
+        <span>DX_SESSION_OS · v1.0.4</span>
+        <span class="meter">██████████░░░░░ &nbsp;slide 07/10</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ 8 · QUOTE ============ -->
+  <div class="frame"><span class="caption">08 · quote</span>
+    <section class="slide">
+      <div class="sweep"></div>
+      <p class="kicker">Testimonial</p>
+      <blockquote class="quote">
+        <p>"We treated the internal tool as technical debt until we realized it was the product consuming more of our team's hours per day than anything else."</p>
+        <cite>— Staff Engineer, platform</cite>
+      </blockquote>
+      <div class="deck-status">
+        <span>DX_SESSION_OS · v1.0.4</span>
+        <span class="meter">███████████░░░░ &nbsp;slide 08/10</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ 9 · COMPARISON ============ -->
+  <div class="frame"><span class="caption">09 · comparison</span>
+    <section class="slide">
+      <div class="sweep"></div>
+      <h2 class="title">Internal tool vs. product</h2>
+      <div class="compare">
+        <div class="panel">
+          <p class="kicker">As debt</p>
+          <ul>
+            <li>No owner</li>
+            <li>No usage metrics</li>
+            <li>Docs in a Slack channel</li>
+            <li>Cryptic errors</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <p class="kicker kicker--alt">As a product</p>
+          <ul>
+            <li>Assigned team</li>
+            <li>Time-to-first-build measured</li>
+            <li>Versioned onboarding</li>
+            <li>Errors with a next step</li>
+          </ul>
+        </div>
+      </div>
+      <div class="deck-status">
+        <span>DX_SESSION_OS · v1.0.4</span>
+        <span class="meter">█████████████░░ &nbsp;slide 09/10</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ 10 · CLOSING / QR ============ -->
+  <div class="frame"><span class="caption">10 · closing / QR</span>
+    <section class="slide slide--closing">
+      <div class="sweep"></div>
+      <div class="qr-card">
+        <div class="qr"><div class="qr-grid" id="qr"></div></div>
+        <div class="qr-label">Scan me</div>
+      </div>
+      <div class="deck-status">
+        <span>DX_SESSION_OS · v1.0.4</span>
+        <span class="meter">███████████████ &nbsp;slide 10/10</span>
+      </div>
+    </section>
+  </div>
+
+</div>
+
+<script>
+// Canvas scaling: scale the container, never the tokens (§7.1).
+const deck = document.getElementById('deck');
+const fit = () => deck.style.setProperty('--fit', Math.min(1, (window.innerWidth - 96) / 1920));
+fit(); addEventListener('resize', fit);
+
+// Reference toggles.
+const bind = (id, on, off) => {
+  const b = document.getElementById(id);
+  b.addEventListener('click', () => {
+    const next = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', String(next));
+    (next ? on : off)();
+  });
+};
+bind('t-crt',
+  () => document.body.classList.replace('crt-off', 'crt-on'),
+  () => document.body.classList.replace('crt-on', 'crt-off'));
+bind('t-motion',
+  () => document.documentElement.style.removeProperty('--dx-dur-scan'),
+  () => { document.documentElement.style.setProperty('--dx-dur-scan', '0s');
+          document.querySelectorAll('.sweep,.cursor').forEach(n => n.style.animation = 'none'); });
+
+// Sample QR: deterministic pattern, no dependencies. Not scannable.
+const grid = document.getElementById('qr');
+const N = 21, cells = [];
+let seed = 20260920;
+const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+const finder = (r, c) => {
+  const d = Math.max(Math.abs(r - 3), Math.abs(c - 3));
+  return d === 1 || d === 3 ? 0 : 1;
+};
+for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+  let on;
+  if (r < 7 && c < 7) on = finder(r, c);
+  else if (r < 7 && c >= N - 7) on = finder(r, c - (N - 7));
+  else if (r >= N - 7 && c < 7) on = finder(r - (N - 7), c);
+  else if (r === 7 || c === 7) on = (r + c) % 2;
+  else on = rnd() > 0.5 ? 1 : 0;
+  cells.push('<i class="' + (on ? 'on' : '') + '"></i>');
+}
+grid.innerHTML = cells.join('');
+</script>
+</body>
+</html>
